@@ -3,7 +3,7 @@
 **Tetrux** is a zero-dependency, thread-per-core Layer-4 (TCP/UDP & raw L2/L3/L4 packet) Network Load Balancer written in Rust, engineered from scratch for:
 
 - **Minimal kernel/user mode switches & true userspace kernel bypass**
-- **Maximum throughput** (100+ Mpps single-core DSR, 195+ Mpps 4-core DSR, 31.7 Gbps live TCP proxy, 279k PPS live UDP proxy on Apple M3 Pro)
+- **Maximum throughput** (111+ Mpps single-core DSR L2, 100+ Mpps single-core DSR IPIP, 230+ Mpps / 1.93 Tbps 4-core DSR, 31.7 Gbps live TCP proxy, 279k PPS live UDP proxy on Apple M3 Pro)
 - **Tail-latency optimization** (sub-microsecond kernel-bypass p50/p99, <1 ms open-loop TCP p99.9, mouse-first flow prioritization)
 - **Burst absorption** (batched accepts, lock-free SPSC ring distribution, bounded O(1) conntrack eviction, zero drops under 500-connection storms & 200k-packet micro-bursts)
 - **Ultra-low memory & CPU footprint** (~180 bytes/connection RSS delta across 1,000 live TCP connections, 0.26% idle NLB CPU, 0 hot-path heap allocations)
@@ -81,16 +81,16 @@ Measured on **Apple M3 Pro (11 cores: 5 P-cores + 6 E-cores, 128B L1 cache lines
 
 | Workload | Throughput | Wire Rate | Cost/Pkt | Ring Lat p50 / p99 / p99.9 | Heap Allocs | Drops | Vol. Ctx Sw |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| 1a. 1-Core NAT (64B wire) | **55.07 Mpps** | 37.01 Gbps | 18.2 ns | 67.6 / 135.2 / 270.3 µs *(4k queue)* | **0** | **0** | **0** |
-| 1b. 1-Core NAT (1024B wire) | **61.00 Mpps** | 509.49 Gbps | 16.4 ns | 64.5 / 96.3 / 176.1 µs *(4k queue)* | **0** | **0** | **0** |
-| 1c. 1-Core DSR L2 (64B wire) | **80.88 Mpps** | 54.35 Gbps | 12.4 ns | 48.1 / 71.7 / 286.7 µs *(4k queue)* | **0** | **0** | **0** |
-| 1d. 1-Core **DSR IPIP Encap** (64B) | **82.04 Mpps** | 55.13 Gbps | **12.2 ns** | 48.1 / 67.6 / 116.7 µs *(4k queue)* | **0** | **0** | **0** |
-| 1e. 1-Core **Full Bidir-NAT** (64B) | **49.96 Mpps** | 33.57 Gbps | 20.0 ns | 75.8 / 249.9 / 401.4 µs *(4k queue)* | **0** | **0** | **0** |
-| 1f. 1-Core Low-Queue NAT (64 inflight) | **64.70 Mpps** | 43.48 Gbps | 15.5 ns | **0.91 / 1.18 / 2.24 µs** | **0** | **0** | **0** |
-| 1g. 2-Core NAT Scaling (64B) | **110.34 Mpps** | 74.15 Gbps | 18.1 ns | 71.7 / 200.7 / 368.6 µs | **0** | **0** | **0** |
-| 1h. 4-Core **DSR IPIP** (1024B wire) | **163.43 Mpps** | **1,364.93 Gbps** | 24.5 ns | 62.5 / 286.7 / 499.7 µs | **0** | **0** | **0** |
-| 1i. 4-Core **DSR L2** (1024B wire) | **174.36 Mpps** | **1,456.28 Gbps** | 22.9 ns | 60.4 / 286.7 / 639.0 µs | **0** | **0** | **0** |
-| 1j. Micro-Burst (5×40k, 16k flows) | **57.10 Mpps** | 38.37 Gbps | 17.5 ns | 67.6 / 143.4 / 150.4 µs | **0** | **0** | **0** |
+| 1a. 1-Core NAT (64B wire) | **73.35 Mpps** | 49.29 Gbps | 13.6 ns | 54.3 / 67.6 / 176.1 µs *(4k queue)* | **0** | **0** | **0** |
+| 1b. 1-Core NAT (1024B wire) | **76.00 Mpps** | 634.78 Gbps | 13.2 ns | 52.2 / 67.6 / 184.3 µs *(4k queue)* | **0** | **0** | **0** |
+| 1c. 1-Core DSR L2 (64B wire) | **111.26 Mpps** | 74.77 Gbps | **9.0 ns** | 35.8 / 44.0 / 124.9 µs *(4k queue)* | **0** | **0** | **0** |
+| 1d. 1-Core **DSR IPIP Encap** (64B) | **100.51 Mpps** | 67.54 Gbps | **9.9 ns** | 39.9 / 50.2 / 116.7 µs *(4k queue)* | **0** | **0** | **0** |
+| 1e. 1-Core **Full Bidir-NAT** (64B) | **66.55 Mpps** | 44.72 Gbps | 15.0 ns | 58.4 / 184.3 / 241.7 µs *(4k queue)* | **0** | **0** | **0** |
+| 1f. 1-Core Low-Queue NAT (64 inflight) | **81.55 Mpps** | 54.80 Gbps | 12.3 ns | **0.75 / 0.88 / 0.91 µs** | **0** | **0** | **0** |
+| 1g. 2-Core NAT Scaling (64B) | **141.37 Mpps** | 95.00 Gbps | 14.1 ns | 54.3 / 75.8 / 966.7 µs | **0** | **0** | **0** |
+| 1h. 4-Core **DSR IPIP** (1024B wire) | **211.88 Mpps** | **1,769.63 Gbps** | 18.9 ns | 48.1 / 176.1 / 368.6 µs | **0** | **0** | **0** |
+| 1i. 4-Core **DSR L2** (1024B wire) | **230.90 Mpps** | **1,928.46 Gbps** | 17.3 ns | 42.0 / 167.9 / 335.9 µs | **0** | **0** | **0** |
+| 1j. Micro-Burst (5×40k, 16k flows) | **67.24 Mpps** | 45.18 Gbps | 14.9 ns | 52.2 / 167.9 / 167.9 µs | **0** | **0** | **0** |
 
 ### Suite 2: L4 TCP High-Throughput Bulk Transfer (8 Concurrent 64 KiB Bidirectional Streams)
 
@@ -150,14 +150,14 @@ Measured on **Apple M3 Pro (11 cores: 5 P-cores + 6 E-cores, 128B L1 cache lines
 Tetrux implements the building blocks required to deploy horizontally across global Anycast BGP ECMP data centers:
 
 - **XDP eBPF Line-Rate Filter & AF_XDP Redirect** ([ebpf/tetrux_xdp.c](ebpf/tetrux_xdp.c), [src/engine/linux_bypass.rs](src/engine/linux_bypass.rs)): Drops blocked DDoS source IPs in the NIC driver before `sk_buff` allocation (`XDP_DROP`), redirects matched VIP flows straight to per-core zero-copy `AF_XDP` UMEM rings (`BPF_MAP_TYPE_XSKMAP`), and passes BGP/SSH management traffic to the kernel (`XDP_PASS`).
-- **Cross-Rack DSR IPIP Encapsulation + Dynamic ARP** ([src/engine/bypass.rs](src/engine/bypass.rs), [src/lb/arp.rs](src/lb/arp.rs)): Prepends a 20B RFC 2003 IPIP outer IPv4 header directly into `FRAME_HEADROOM` (**0 payload copies**, 3-cycle precomputed checksum, **82 Mpps/core**), with MTU/PMTUD guard and lock-free RCU ARP neighbor resolution.
+- **Cross-Rack DSR IPIP Encapsulation + Dynamic ARP** ([src/engine/bypass.rs](src/engine/bypass.rs), [src/lb/arp.rs](src/lb/arp.rs)): Prepends a 20B RFC 2003 IPIP outer IPv4 header directly into `FRAME_HEADROOM` (**0 payload copies**, 3-cycle precomputed checksum, **100.5 Mpps/core**), with MTU/PMTUD guard and lock-free RCU ARP neighbor resolution.
 - **SYN-Flood-Shielded Stateful Conntrack & Rate Limiter** ([src/lb/conntrack.rs](src/lb/conntrack.rs), [src/lb/ratelimit.rs](src/lb/ratelimit.rs)): Tracks `SynSeen`/`Established`/`Closing` TCP states with distinct timeouts and **never evicts live `Established` flows for unestablished `SYN` packets**, paired with O(1) per-source-IP token-bucket & concurrent-conn admission caps and idle UDP session reaping.
 - **Parallel Non-Blocking Health Probes, Hysteresis & Panic Mode** ([src/lb/health.rs](src/lb/health.rs)): Probes hundreds of backends concurrently via `kqueue`/`epoll` (TCP or HTTP `GET <path>` 2xx) with rise/fall hysteresis, ±10% jitter, and configurable `--max-ejection-pct` fail-open panic threshold.
 - **BGP Anycast Route Control & Zero-Drop `SIGTERM` Drain** ([src/lb/bgp.rs](src/lb/bgp.rs), [src/sys/signal.rs](src/sys/signal.rs), [src/vip.rs](src/vip.rs)): Announces VIP `/32` when healthy, immediately withdraws BGP routes on `SIGTERM` or `POST /drain` while draining in-flight TCP connections up to `--drain-timeout-secs`, supports `SIGHUP` + atomic `--state-file` persistence, and multiplexes isolated VIPs via `VipRegistry`.
 - **Hardened Control Plane & Observability** ([src/control.rs](src/control.rs), [src/proto/json.rs](src/proto/json.rs)): Constant-time `--admin-token` Bearer auth, `--admin-allow` source CIDR allowlist, SSRF metadata target block (`169.254.0.0/16`), slowloris concurrency/size cap, `catch_unwind` isolation, strict RFC-8259 JSON parser, structured JSON `--audit-log`, and native `GET /metrics` Prometheus exposition.
 
 ### Fleet Capacity Model for 1 Billion RPS Across Global Anycast DCs
-- **Per-core measured DSR IPIP packet budget**: `~82 Mpps` (userspace UMEM); accounting for real Linux NIC PCIe/DMA overhead (~20-30 Mpps/core on 100G/200G ConnectX-6/7 with `AF_XDP` zero-copy + RSS), a single 64-core L4 edge node sustains **~1.2-1.5 Bpps / ~250-400M RPS** (at ~3-5 packets/RPC in DSR where return traffic bypasses the NLB completely).
+- **Per-core measured DSR IPIP packet budget**: `~100.5 Mpps` (userspace UMEM); accounting for real Linux NIC PCIe/DMA overhead (~20-30 Mpps/core on 100G/200G ConnectX-6/7 with `AF_XDP` zero-copy + RSS), a single 64-core L4 edge node sustains **~1.2-1.5 Bpps / ~250-400M RPS** (at ~3-5 packets/RPC in DSR where return traffic bypasses the NLB completely).
 - **1,000,000,000 RPS global footprint**: ~**4-6 active 64-core edge nodes per major region across 10-20 Anycast PoPs** (with 2x N+1 DDoS headroom) behind BGP ECMP routers sharing deterministic Maglev tables + ExaBGP health withdrawal.
 
 ---
