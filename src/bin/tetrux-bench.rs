@@ -12,6 +12,8 @@
 use std::collections::HashMap;
 use std::io::{Read, Write};
 use std::net::{SocketAddrV4, TcpListener, TcpStream, UdpSocket};
+use std::path::Path;
+use std::process::{Child, Command, Stdio};
 use std::sync::atomic::{AtomicBool, AtomicU64, AtomicUsize, Ordering};
 use std::sync::{Arc, Barrier};
 use std::thread::JoinHandle;
@@ -1539,6 +1541,578 @@ fn suite_8_control_plane_and_weights(backends: &[EndpointV4]) {
     }
 }
 
+// ============================================================================
+// Suite 9: Head-to-Head Open-Source Comparison (Tetrux vs HAProxy vs NGINX vs Envoy)
+// ============================================================================
+
+fn pick_free_tcp_port() -> u16 {
+    let l = TcpListener::bind("127.0.0.1:0").expect("pick free tcp port");
+    l.local_addr().unwrap().port()
+}
+
+fn pick_free_udp_port() -> u16 {
+    let s = UdpSocket::bind("127.0.0.1:0").expect("pick free udp port");
+    s.local_addr().unwrap().port()
+}
+
+fn find_binary(candidates: &[&str]) -> Option<String> {
+    for &c in candidates {
+        if Path::new(c).exists() {
+            return Some(c.to_string());
+        }
+    }
+    None
+}
+
+/// Sums resident set size (in KiB) of `root_pid` and all its descendant processes (critical for NGINX master+workers!).
+fn measure_process_tree_rss_kib(root_pid: u32) -> u64 {
+    let Ok(out) = Command::new("ps")
+        .args(["-eo", "pid=,ppid=,rss="])
+        .output()
+    else {
+        return 0;
+    };
+    let text = String::from_utf8_lossy(&out.stdout);
+    let mut rows: Vec<(u32, u32, u64)> = Vec::new();
+    for line in text.lines() {
+        let mut it = line.split_whitespace();
+        let (Some(p), Some(pp), Some(r)) = (it.next(), it.next(), it.next()) else {
+            continue;
+        };
+        if let (Ok(pid), Ok(ppid), Ok(rss)) = (p.parse::<u32>(), pp.parse::<u32>(), r.parse::<u64>()) {
+            rows.push((pid, ppid, rss));
+        }
+    }
+    let mut tree = vec![root_pid];
+    let mut changed = true;
+    while changed {
+        changed = false;
+        for &(pid, ppid, _) in &rows {
+            if tree.contains(&ppid) && !tree.contains(&pid) {
+                tree.push(pid);
+                changed = true;
+            }
+        }
+    }
+    rows.iter()
+        .filter(|(pid, _, _)| tree.contains(pid))
+        .map(|(_, _, rss)| *rss)
+        .sum()
+}
+
+fn wait_tcp_ready(port: u16, timeout: Duration) -> bool {
+    let deadline = Instant::now() + timeout;
+    let addr = format!("127.0.0.1:{port}");
+    while Instant::now() < deadline {
+        if let Ok(mut s) = TcpStream::connect_timeout(
+            &addr.parse().unwrap(),
+            Duration::from_millis(100),
+        ) {
+            let _ = s.set_read_timeout(Some(Duration::from_millis(200)));
+            let _ = s.set_write_timeout(Some(Duration::from_millis(200)));
+            if s.write_all(b"ping").is_ok() {
+                let mut b = [0u8; 4];
+                if s.read_exact(&mut b).is_ok() && &b == b"ping" {
+                    return true;
+                }
+            }
+        }
+        std::thread::sleep(Duration::from_millis(50));
+    }
+    false
+}
+
+fn wait_udp_ready(port: u16, timeout: Duration) -> bool {
+    let deadline = Instant::now() + timeout;
+    let target: SocketAddrV4 = format!("127.0.0.1:{port}").parse().unwrap();
+    let sock = UdpSocket::bind("127.0.0.1:0").unwrap();
+    let _ = sock.set_read_timeout(Some(Duration::from_millis(120)));
+    let payload = [0xABu8; 32];
+    let mut buf = [0u8; 64];
+    while Instant::now() < deadline {
+        let _ = sock.send_to(&payload, target);
+        if let Ok((n, _)) = sock.recv_from(&mut buf) {
+            if n == 32 && buf[..32] == payload {
+                return true;
+            }
+        }
+        std::thread::sleep(Duration::from_millis(50));
+    }
+    false
+}
+
+fn terminate_child(child: &mut Child) {
+    let pid = child.id();
+    let _ = Command::new("kill").args(["-TERM", &pid.to_string()]).status();
+    let deadline = Instant::now() + Duration::from_secs(2);
+    while Instant::now() < deadline {
+        if let Ok(Some(_)) = child.try_wait() {
+            return;
+        }
+        std::thread::sleep(Duration::from_millis(25));
+    }
+    let _ = child.kill();
+    let _ = child.wait();
+}
+
+fn measure_external_1000_conns_rss(target: EndpointV4, pid: u32, max_conns: usize) -> (usize, f64, f64, f64) {
+    std::thread::sleep(Duration::from_millis(150));
+    let idle_kib = measure_process_tree_rss_kib(pid);
+    let mut conns = Vec::with_capacity(max_conns);
+    let ping = [0x55u8; 32];
+    let mut pong = [0u8; 32];
+    for _ in 0..max_conns {
+        if let Ok(mut s) = TcpStream::connect(target.to_std()) {
+            let _ = s.set_nodelay(true);
+            let _ = s.set_read_timeout(Some(Duration::from_secs(2)));
+            let _ = s.set_write_timeout(Some(Duration::from_secs(2)));
+            if s.write_all(&ping).is_ok() && s.read_exact(&mut pong).is_ok() {
+                conns.push(s);
+            }
+        }
+    }
+    let opened = conns.len();
+    std::thread::sleep(Duration::from_millis(200));
+    let loaded_kib = measure_process_tree_rss_kib(pid);
+    let delta_kib = loaded_kib.saturating_sub(idle_kib);
+    let kb_per_conn = if opened > 0 {
+        delta_kib as f64 / opened as f64
+    } else {
+        0.0
+    };
+    drop(conns);
+    std::thread::sleep(Duration::from_millis(100));
+    (opened, idle_kib as f64 / 1024.0, loaded_kib as f64 / 1024.0, kb_per_conn)
+}
+
+fn run_external_udp_bench(port: u16, payload_bytes: usize, duration: Duration) -> (f64, LatencyHistogram, u64) {
+    let target: SocketAddrV4 = format!("127.0.0.1:{port}").parse().unwrap();
+    let clients = 4usize;
+    let window = 32usize;
+    let stop = Arc::new(AtomicBool::new(false));
+    let bar = Arc::new(Barrier::new(clients + 1));
+    let mut handles = Vec::with_capacity(clients);
+
+    for cid in 0..clients {
+        let stop_c = Arc::clone(&stop);
+        let bar_c = Arc::clone(&bar);
+        handles.push(std::thread::spawn(move || {
+            let sock = UdpSocket::bind("127.0.0.1:0").unwrap();
+            sock.connect(target).unwrap();
+            sock.set_read_timeout(Some(Duration::from_millis(50))).unwrap();
+            let mut tx = vec![0u8; payload_bytes.max(16)];
+            let mut rx = vec![0u8; payload_bytes.max(16)];
+            let mut hist = LatencyHistogram::new();
+            let mut echoed = 0u64;
+            bar_c.wait();
+
+            while !stop_c.load(Ordering::Relaxed) {
+                let ts = sys::fast_now_ns();
+                tx[0..8].copy_from_slice(&ts.to_le_bytes());
+                tx[8..16].copy_from_slice(&(cid as u64).to_le_bytes());
+                for _ in 0..window {
+                    let _ = sock.send(&tx);
+                }
+                for _ in 0..window {
+                    match sock.recv(&mut rx) {
+                        Ok(n) if n >= 8 => {
+                            let sent_ts = u64::from_le_bytes(rx[0..8].try_into().unwrap());
+                            hist.record_ns(sys::fast_now_ns().saturating_sub(sent_ts));
+                            echoed += 1;
+                        }
+                        _ => break,
+                    }
+                }
+            }
+            (echoed, hist)
+        }));
+    }
+
+    let t0 = Instant::now();
+    bar.wait();
+    std::thread::sleep(duration);
+    stop.store(true, Ordering::Release);
+
+    let mut total_echoed = 0u64;
+    let mut merged = LatencyHistogram::new();
+    for h in handles {
+        let (e, hist) = h.join().unwrap();
+        total_echoed += e;
+        merged.merge(&hist);
+    }
+    let elapsed = t0.elapsed().as_secs_f64();
+    // Each client round-trip = 2 forwarded UDP packets through proxy (C->B + B->C)
+    let forwarded_pps = (total_echoed as f64 * 2.0) / elapsed;
+    (forwarded_pps, merged, total_echoed)
+}
+
+fn suite_9_compare_oss(tcp_backends: &[EndpointV4], nofile_limit: u64) {
+    println!("\n==================================================================================================================================");
+    println!("SUITE 9: HEAD-TO-HEAD OPEN-SOURCE L4 PROXY BENCHMARK (Isolated OS Processes, 4 Workers, Identical Backends & Load Gen)");
+    println!("==================================================================================================================================");
+
+    let tetrux_bin = find_binary(&["./target/release/tetrux", "target/release/tetrux"])
+        .expect("build release binary first: cargo build --release");
+    let haproxy_bin = find_binary(&["/opt/homebrew/opt/haproxy/bin/haproxy", "/opt/homebrew/bin/haproxy"]);
+    let nginx_bin = find_binary(&["/opt/homebrew/opt/nginx/bin/nginx", "/opt/homebrew/bin/nginx"]);
+    let envoy_bin = find_binary(&["/opt/homebrew/opt/envoy/bin/envoy", "/opt/homebrew/bin/envoy"]);
+
+    let be_csv: String = tcp_backends
+        .iter()
+        .map(|e| e.to_string())
+        .collect::<Vec<_>>()
+        .join(",");
+
+    let tmp_dir = std::env::temp_dir().join("tetrux_compare_bench");
+    let _ = std::fs::create_dir_all(&tmp_dir);
+
+    struct TcpCandidate {
+        name: String,
+        port: u16,
+        cmd: String,
+        args: Vec<String>,
+    }
+
+    let mut tcp_candidates: Vec<TcpCandidate> = Vec::new();
+
+    // 1. Tetrux TCP (Busy-Poll 150us, 4 workers)
+    {
+        let port = pick_free_tcp_port();
+        tcp_candidates.push(TcpCandidate {
+            name: "Tetrux (4w, busy-poll 150us)".into(),
+            port,
+            cmd: tetrux_bin.clone(),
+            args: vec![
+                "--mode".into(), "tcp".into(),
+                "--listen".into(), format!("127.0.0.1:{port}"),
+                "--backends".into(), be_csv.clone(),
+                "--workers".into(), "4".into(),
+                "--algo".into(), "p2c".into(),
+                "--busy-poll-us".into(), "150".into(),
+                "--work-budget".into(), "65536".into(),
+                "--max-conns".into(), "4096".into(),
+                "--health-ms".into(), "0".into(),
+                "--stats-secs".into(), "600".into(),
+            ],
+        });
+    }
+
+    // 2. Tetrux TCP (Interrupt 0us, 4 workers)
+    {
+        let port = pick_free_tcp_port();
+        tcp_candidates.push(TcpCandidate {
+            name: "Tetrux (4w, interrupt 0us)".into(),
+            port,
+            cmd: tetrux_bin.clone(),
+            args: vec![
+                "--mode".into(), "tcp".into(),
+                "--listen".into(), format!("127.0.0.1:{port}"),
+                "--backends".into(), be_csv.clone(),
+                "--workers".into(), "4".into(),
+                "--algo".into(), "p2c".into(),
+                "--busy-poll-us".into(), "0".into(),
+                "--work-budget".into(), "65536".into(),
+                "--max-conns".into(), "4096".into(),
+                "--health-ms".into(), "0".into(),
+                "--stats-secs".into(), "600".into(),
+            ],
+        });
+    }
+
+    // 3. HAProxy 3.4 (4 threads, mode tcp, leastconn, 64KiB buffer)
+    if let Some(ref bin) = haproxy_bin {
+        let port = pick_free_tcp_port();
+        let cfg_path = tmp_dir.join("haproxy.cfg");
+        let mut servers = String::new();
+        for (idx, ep) in tcp_backends.iter().enumerate() {
+            servers.push_str(&format!("  server s{idx} {ep}\n"));
+        }
+        let cfg = format!(
+            "global\n  nbthread 4\n  maxconn 16384\n  tune.bufsize 65536\n  no log\n\
+             defaults\n  mode tcp\n  timeout connect 5s\n  timeout client 60s\n  timeout server 60s\n  option tcp-smart-accept\n  option tcp-smart-connect\n  option dontlognull\n\
+             frontend ft_l4\n  bind 127.0.0.1:{port}\n  default_backend bk_l4\n\
+             backend bk_l4\n  balance leastconn\n{servers}"
+        );
+        std::fs::write(&cfg_path, cfg).unwrap();
+        tcp_candidates.push(TcpCandidate {
+            name: "HAProxy 3.4 (4t, mode tcp)".into(),
+            port,
+            cmd: bin.clone(),
+            args: vec!["-db".into(), "-f".into(), cfg_path.to_string_lossy().into()],
+        });
+    }
+
+    // 4. NGINX 1.31 stream (4 workers, kqueue, least_conn, 64KiB buffer)
+    if let Some(ref bin) = nginx_bin {
+        let port = pick_free_tcp_port();
+        let cfg_path = tmp_dir.join("nginx_tcp.conf");
+        let pid_path = tmp_dir.join("nginx_tcp.pid");
+        let mut servers = String::new();
+        for ep in tcp_backends {
+            servers.push_str(&format!("    server {ep};\n"));
+        }
+        let cfg = format!(
+            "daemon off;\nworker_processes 4;\nworker_rlimit_nofile 16384;\npid {};\nerror_log /dev/null crit;\n\
+             events {{\n  use kqueue;\n  worker_connections 4096;\n  multi_accept on;\n}}\n\
+             stream {{\n  upstream bk_l4 {{\n    least_conn;\n{servers}  }}\n  server {{\n    listen 127.0.0.1:{port} backlog=4096;\n    proxy_pass bk_l4;\n    proxy_buffer_size 64k;\n    tcp_nodelay on;\n    proxy_connect_timeout 5s;\n    proxy_timeout 60s;\n  }}\n}}\n",
+            pid_path.display()
+        );
+        std::fs::write(&cfg_path, cfg).unwrap();
+        tcp_candidates.push(TcpCandidate {
+            name: "NGINX 1.31 (4w, stream)".into(),
+            port,
+            cmd: bin.clone(),
+            args: vec!["-c".into(), cfg_path.to_string_lossy().into()],
+        });
+    }
+
+    // 5. Envoy 1.38 (4 workers, tcp_proxy, LEAST_REQUEST, 64KiB buffer)
+    if let Some(ref bin) = envoy_bin {
+        let port = pick_free_tcp_port();
+        let cfg_path = tmp_dir.join("envoy_tcp.yaml");
+        let mut eps = String::new();
+        for ep in tcp_backends {
+            eps.push_str(&format!(
+                "            - endpoint: {{ address: {{ socket_address: {{ address: 127.0.0.1, port_value: {} }} }} }}\n",
+                ep.port
+            ));
+        }
+        let cfg = format!(
+            "static_resources:\n  listeners:\n    - name: l4_tcp\n      address:\n        socket_address: {{ address: 127.0.0.1, port_value: {port} }}\n      per_connection_buffer_limit_bytes: 65536\n      filter_chains:\n        - filters:\n            - name: envoy.filters.network.tcp_proxy\n              typed_config:\n                \"@type\": type.googleapis.com/envoy.extensions.filters.network.tcp_proxy.v3.TcpProxy\n                stat_prefix: tcp_l4\n                cluster: bk_l4\n  clusters:\n    - name: bk_l4\n      type: STATIC\n      lb_policy: LEAST_REQUEST\n      connect_timeout: 5s\n      per_connection_buffer_limit_bytes: 65536\n      load_assignment:\n        cluster_name: bk_l4\n        endpoints:\n          - lb_endpoints:\n{eps}"
+        );
+        std::fs::write(&cfg_path, cfg).unwrap();
+        tcp_candidates.push(TcpCandidate {
+            name: "Envoy 1.38 (4w, tcp_proxy)".into(),
+            port,
+            cmd: bin.clone(),
+            args: vec![
+                "-c".into(), cfg_path.to_string_lossy().into(),
+                "--concurrency".into(), "4".into(),
+                "--log-level".into(), "error".into(),
+                "--disable-hot-restart".into(),
+                "--base-id".into(), "11".into(),
+            ],
+        });
+    }
+
+    let dur = Duration::from_secs(3);
+    let target_conns = ((nofile_limit.saturating_sub(512)) / 3).min(1000) as usize;
+
+    println!("\n  [9A] L4 TCP HEAD-TO-HEAD (3.0s each after warmup | 8x64KiB Bulk | 32c Max-RPC | 20k Open-Loop Paced | 1,000 Conns RSS):");
+    let mut json_tcp_rows: Vec<String> = Vec::new();
+
+    for cand in &tcp_candidates {
+        let mut child = Command::new(&cand.cmd)
+            .args(&cand.args)
+            .stdout(Stdio::null())
+            .stderr(Stdio::piped())
+            .spawn()
+            .unwrap_or_else(|e| panic!("failed to launch {}: {e}", cand.name));
+
+        if !wait_tcp_ready(cand.port, Duration::from_secs(5)) {
+            terminate_child(&mut child);
+            let mut err = String::new();
+            if let Some(mut se) = child.stderr.take() {
+                let _ = se.read_to_string(&mut err);
+            }
+            eprintln!("  [SKIP] {} failed to become ready on port {}: {}", cand.name, cand.port, err.trim());
+            continue;
+        }
+        let pid = child.id();
+        let target = EndpointV4::from_octets(127, 0, 0, 1, cand.port);
+
+        // Measure 1,000 live concurrent connections RSS FIRST (clean cold baseline -> 1000 active conns!)
+        let (opened, rss_idle, rss_1000, kb_per_conn) =
+            measure_external_1000_conns_rss(target, pid, target_conns);
+
+        // Warmup 300ms
+        let _ = run_tcp_rpc(target, 8, 256, Duration::from_millis(300), 0);
+
+        // Test 1: TCP Bulk Throughput (8 concurrent 64KiB bidirectional streams)
+        let (bulk_gbps, _, _) = run_tcp_bulk(target, 8, dur);
+        std::thread::sleep(Duration::from_millis(150));
+
+        // Test 2: TCP Max-Rate RPC (32 persistent clients, 256B payload)
+        let (rpc_rps, rpc_hist, _) = run_tcp_rpc(target, 32, 256, dur, 0);
+        let rpc_l = rpc_hist.summary_us();
+        std::thread::sleep(Duration::from_millis(150));
+
+        // Test 3: Open-Loop Paced 20,000 RPS (Coordinated-Omission-Free)
+        let (paced_rps, paced_hist, _) = run_tcp_rpc(target, 16, 256, dur, 800);
+        let paced_l = paced_hist.summary_us();
+
+        terminate_child(&mut child);
+        std::thread::sleep(Duration::from_millis(200));
+
+        println!(
+            "  {:<29} | Bulk {:5.2} Gbps | RPC {:7.0} RPS (p50={:5.1} p99={:6.1} p99.9={:7.1}us) | Paced20k ({:5.0} RPS p50={:5.1} p99={:6.1} p99.9={:7.1}us) | RSS {:5.2}->{:5.2} MiB ({:.2} KB/c, n={})",
+            cand.name,
+            bulk_gbps,
+            rpc_rps, rpc_l.p50_us, rpc_l.p99_us, rpc_l.p999_us,
+            paced_rps, paced_l.p50_us, paced_l.p99_us, paced_l.p999_us,
+            rss_idle, rss_1000, kb_per_conn, opened,
+        );
+
+        json_tcp_rows.push(format!(
+            r#"{{"name":"{}","bulk_gbps":{:.2},"rpc_rps":{:.0},"rpc_p50_us":{:.1},"rpc_p99_us":{:.1},"rpc_p999_us":{:.1},"paced_rps":{:.0},"paced_p50_us":{:.1},"paced_p99_us":{:.1},"paced_p999_us":{:.1},"rss_idle_mib":{:.2},"rss_1000_mib":{:.2},"kb_per_conn":{:.2},"conns_opened":{}}}"#,
+            cand.name,
+            bulk_gbps,
+            rpc_rps, rpc_l.p50_us, rpc_l.p99_us, rpc_l.p999_us,
+            paced_rps, paced_l.p50_us, paced_l.p99_us, paced_l.p999_us,
+            rss_idle, rss_1000, kb_per_conn, opened,
+        ));
+    }
+
+    // ------------------------------------------------------------------------
+    // 9B: L4 UDP Head-to-Head (Tetrux Batched vs Tetrux Unbatched vs NGINX UDP vs Envoy UDP)
+    // ------------------------------------------------------------------------
+    println!("\n  [9B] L4 UDP HEAD-TO-HEAD (3.0s each after warmup | 4 Clients x 32-Pkt Burst, 128B Payload | Note: HAProxy is TCP-only):");
+    let ub1 = FastUdpBackend::start(0);
+    let ub2 = FastUdpBackend::start(1);
+    let udp_eps = [ub1.endpoint, ub2.endpoint];
+    let udp_csv = format!("{},{}", udp_eps[0], udp_eps[1]);
+
+    struct UdpCandidate {
+        name: String,
+        port: u16,
+        cmd: String,
+        args: Vec<String>,
+    }
+    let mut udp_candidates: Vec<UdpCandidate> = Vec::new();
+
+    // 1. Tetrux UDP Batched (recvmsg_x / sendmsg_x)
+    {
+        let port = pick_free_udp_port();
+        udp_candidates.push(UdpCandidate {
+            name: "Tetrux UDP (recvmsg_x batch)".into(),
+            port,
+            cmd: tetrux_bin.clone(),
+            args: vec![
+                "--mode".into(), "udp".into(),
+                "--listen".into(), format!("127.0.0.1:{port}"),
+                "--backends".into(), udp_csv.clone(),
+                "--workers".into(), "1".into(),
+                "--algo".into(), "maglev".into(),
+                "--busy-poll-us".into(), "150".into(),
+                "--health-ms".into(), "0".into(),
+                "--stats-secs".into(), "600".into(),
+            ],
+        });
+    }
+
+    // 2. Tetrux UDP Unbatched (recvfrom / sendto)
+    {
+        let port = pick_free_udp_port();
+        udp_candidates.push(UdpCandidate {
+            name: "Tetrux UDP (unbatched)".into(),
+            port,
+            cmd: tetrux_bin.clone(),
+            args: vec![
+                "--mode".into(), "udp".into(),
+                "--listen".into(), format!("127.0.0.1:{port}"),
+                "--backends".into(), udp_csv.clone(),
+                "--workers".into(), "1".into(),
+                "--algo".into(), "maglev".into(),
+                "--busy-poll-us".into(), "150".into(),
+                "--unbatched-udp".into(),
+                "--health-ms".into(), "0".into(),
+                "--stats-secs".into(), "600".into(),
+            ],
+        });
+    }
+
+    // 3. NGINX 1.31 stream UDP
+    if let Some(ref bin) = nginx_bin {
+        let port = pick_free_udp_port();
+        let cfg_path = tmp_dir.join("nginx_udp.conf");
+        let pid_path = tmp_dir.join("nginx_udp.pid");
+        let cfg = format!(
+            "daemon off;\nworker_processes 1;\nworker_rlimit_nofile 16384;\npid {};\nerror_log /dev/null crit;\n\
+             events {{\n  use kqueue;\n  worker_connections 4096;\n}}\n\
+             stream {{\n  upstream bk_udp {{\n    server {};\n    server {};\n  }}\n  server {{\n    listen 127.0.0.1:{port} udp;\n    proxy_pass bk_udp;\n    proxy_responses 1;\n    proxy_timeout 10s;\n  }}\n}}\n",
+            pid_path.display(), udp_eps[0], udp_eps[1]
+        );
+        std::fs::write(&cfg_path, cfg).unwrap();
+        udp_candidates.push(UdpCandidate {
+            name: "NGINX 1.31 (stream UDP)".into(),
+            port,
+            cmd: bin.clone(),
+            args: vec!["-c".into(), cfg_path.to_string_lossy().into()],
+        });
+    }
+
+    // 4. Envoy 1.38 udp_proxy
+    if let Some(ref bin) = envoy_bin {
+        let port = pick_free_udp_port();
+        let cfg_path = tmp_dir.join("envoy_udp.yaml");
+        let cfg = format!(
+            "static_resources:\n  listeners:\n    - name: l4_udp\n      address:\n        socket_address: {{ address: 127.0.0.1, port_value: {port}, protocol: UDP }}\n      enable_reuse_port: true\n      udp_listener_config:\n        downstream_socket_config: {{}}\n      listener_filters:\n        - name: envoy.filters.udp_listener.udp_proxy\n          typed_config:\n            \"@type\": type.googleapis.com/envoy.extensions.filters.udp.udp_proxy.v3.UdpProxyConfig\n            stat_prefix: udp_l4\n            matcher:\n              on_no_match:\n                action:\n                  name: route\n                  typed_config:\n                    \"@type\": type.googleapis.com/envoy.extensions.filters.udp.udp_proxy.v3.Route\n                    cluster: bk_udp\n  clusters:\n    - name: bk_udp\n      type: STATIC\n      lb_policy: ROUND_ROBIN\n      connect_timeout: 5s\n      load_assignment:\n        cluster_name: bk_udp\n        endpoints:\n          - lb_endpoints:\n            - endpoint: {{ address: {{ socket_address: {{ address: 127.0.0.1, port_value: {}, protocol: UDP }} }} }}\n            - endpoint: {{ address: {{ socket_address: {{ address: 127.0.0.1, port_value: {}, protocol: UDP }} }} }}\n",
+            udp_eps[0].port, udp_eps[1].port
+        );
+        std::fs::write(&cfg_path, cfg).unwrap();
+        udp_candidates.push(UdpCandidate {
+            name: "Envoy 1.38 (udp_proxy)".into(),
+            port,
+            cmd: bin.clone(),
+            args: vec![
+                "-c".into(), cfg_path.to_string_lossy().into(),
+                "--concurrency".into(), "1".into(),
+                "--log-level".into(), "error".into(),
+                "--disable-hot-restart".into(),
+                "--base-id".into(), "22".into(),
+            ],
+        });
+    }
+
+    let mut json_udp_rows: Vec<String> = Vec::new();
+    for cand in &udp_candidates {
+        let mut child = Command::new(&cand.cmd)
+            .args(&cand.args)
+            .stdout(Stdio::null())
+            .stderr(Stdio::piped())
+            .spawn()
+            .unwrap_or_else(|e| panic!("failed to launch {}: {e}", cand.name));
+
+        if !wait_udp_ready(cand.port, Duration::from_secs(5)) {
+            terminate_child(&mut child);
+            let mut err = String::new();
+            if let Some(mut se) = child.stderr.take() {
+                let _ = se.read_to_string(&mut err);
+            }
+            eprintln!("  [SKIP] {} failed to become ready on UDP port {}: {}", cand.name, cand.port, err.trim());
+            continue;
+        }
+        let pid = child.id();
+        let _ = run_external_udp_bench(cand.port, 128, Duration::from_millis(250));
+        let (pps, hist, _) = run_external_udp_bench(cand.port, 128, dur);
+        let rss_mib = measure_process_tree_rss_kib(pid) as f64 / 1024.0;
+        let l = hist.summary_us();
+        terminate_child(&mut child);
+        std::thread::sleep(Duration::from_millis(200));
+
+        println!(
+            "  {:<29} | {:9.0} PPS | p50={:6.1}us p99={:6.1}us p99.9={:7.1}us | RSS={:5.2} MiB",
+            cand.name, pps, l.p50_us, l.p99_us, l.p999_us, rss_mib
+        );
+        json_udp_rows.push(format!(
+            r#"{{"name":"{}","pps":{:.0},"p50_us":{:.1},"p99_us":{:.1},"p999_us":{:.1},"rss_mib":{:.2}}}"#,
+            cand.name, pps, l.p50_us, l.p99_us, l.p999_us, rss_mib
+        ));
+    }
+
+    ub1.stop();
+    ub2.stop();
+
+    let json_path = tmp_dir.join("compare_results.json");
+    let json_body = format!(
+        "{{\n  \"tcp\": [\n    {}\n  ],\n  \"udp\": [\n    {}\n  ]\n}}\n",
+        json_tcp_rows.join(",\n    "),
+        json_udp_rows.join(",\n    "),
+    );
+    let _ = std::fs::write(&json_path, &json_body);
+    println!("\n  Saved machine-readable comparison results to {}", json_path.display());
+}
+
 fn main() {
     let args: Vec<String> = std::env::args().collect();
     let suite_filter = args
@@ -1564,7 +2138,7 @@ fn main() {
 
     let need_tcp_backends = matches!(
         suite_filter,
-        "all" | "tcp" | "rpc" | "mixed" | "burst" | "memory" | "control"
+        "all" | "tcp" | "rpc" | "mixed" | "burst" | "memory" | "control" | "compare"
     );
     let backends: Vec<FastTcpBackend> = if need_tcp_backends {
         (0..4).map(FastTcpBackend::start).collect()
@@ -1593,6 +2167,9 @@ fn main() {
     }
     if suite_filter == "all" || suite_filter == "control" {
         suite_8_control_plane_and_weights(&be_eps);
+    }
+    if suite_filter == "compare" {
+        suite_9_compare_oss(&be_eps, nofile);
     }
 
     for b in backends {
