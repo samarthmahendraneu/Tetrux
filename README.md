@@ -3,53 +3,18 @@
 **Tetrux** is a zero-dependency, thread-per-core Layer-4 (TCP/UDP & raw L2/L3/L4 packet) Network Load Balancer written in Rust, engineered from scratch for:
 
 - **Minimal kernel/user mode switches & true userspace kernel bypass**
-- **Maximum throughput** (111+ Mpps single-core DSR L2, 100+ Mpps single-core DSR IPIP, 230+ Mpps / 1.93 Tbps 4-core DSR, 31.7 Gbps live TCP proxy, 279k PPS live UDP proxy on Apple M3 Pro)
-- **Tail-latency optimization** (sub-microsecond kernel-bypass p50/p99, <1 ms open-loop TCP p99.9, mouse-first flow prioritization)
+- **Maximum throughput** (111+ Mpps single-core DSR L2, 100+ Mpps single-core DSR IPIP, 230+ Mpps / 1.93 Tbps 4-core DSR, 36.29 Gbps live TCP proxy, 281k PPS live UDP proxy on Apple M3 Pro)
+- **Tail-latency optimization** (sub-microsecond kernel-bypass p50/p99/p99.9, 540.7 µs max-rate TCP p99, 1.34 ms open-loop 20k RPS p99.9, mouse-first flow prioritization)
 - **Burst absorption** (batched accepts, lock-free SPSC ring distribution, bounded O(1) conntrack eviction, zero drops under 500-connection storms & 200k-packet micro-bursts)
-- **Ultra-low memory & CPU footprint** (~180 bytes/connection RSS delta across 1,000 live TCP connections, 0.26% idle NLB CPU, 0 hot-path heap allocations)
+- **Ultra-low memory & CPU footprint** (4.75 MiB isolated RSS across 1,000 live TCP connections vs 25.8-59.0 MiB for HAProxy/NGINX/Envoy, 733 KB zero-dep binary, 0.26% idle NLB CPU, 0 hot-path heap allocations)
 
 ---
 
 ## Architecture & Low-Level Optimizations
 
-```
-                       ┌────────────────────────────────────────────────────┐
-                       │                  Tetrux L4 NLB                     │
-                       │         Zero External Crates • Raw OS FFI          │
-                       └─────────────────────────┬──────────────────────────┘
-                                                 │
-        ┌────────────────────────────────────────┼────────────────────────────────────────┐
-        ▼                                        ▼                                        ▼
-┌──────────────────────┐              ┌──────────────────────┐              ┌──────────────────────────┐
-│   TCP L4 Dataplane   │              │   UDP L4 Dataplane   │              │  Kernel-Bypass UMEM L4   │
-│  (src/engine/tcp.rs) │              │  (src/engine/udp.rs) │              │  (src/engine/bypass.rs)  │
-├──────────────────────┤              ├──────────────────────┤              ├──────────────────────────┤
-│ • Thread-per-core    │              │ • Darwin recvmsg_x / │              │ • Page-aligned UMEM      │
-│ • Batched kevent     │              │   sendmsg_x (64x)    │              │ • AF_XDP 16B PacketDesc  │
-│   changelist + poll  │              │ • Linux recvmmsg /   │              │ • 128B-padded SPSC rings │
-│ • Lock-free SPSC     │              │   sendmmsg           │              │ • 64-pkt burst + L1      │
-│   batched accept     │              │ • Flat 128KiB L2-hot │              │   software prefetch      │
-│ • Bufferless L1-hot  │              │   packet arena       │              │ • In-place L2/L3/L4 +    │
-│   fast path + lazy   │              │ • Open-addressed NAT │              │   RFC 1624 O(1) csum     │
-│   mmap BufferPool    │              │   session table      │              │ • NAT & DSR modes        │
-│ • Mouse-first event  │              │ • Exponential spin   │              │ • Linux AF_XDP &         │
-│   scheduler + budget │              │   busy-poll backoff  │              │   io_uring SQPOLL ABI    │
-└──────────────────────┘              └──────────────────────┘              └──────────────────────────┘
-                                                 │
-                  ┌──────────────────────────────┴──────────────────────────────┐
-                  ▼                                                             ▼
-    ┌───────────────────────────┐                                 ┌───────────────────────────┐
-    │   Zero-Lock L4 Routing    │                                 │  Zero-Alloc Memory & Sys  │
-    ├───────────────────────────┤                                 ├───────────────────────────┤
-    │ • Maglev Consistent Hash  │                                 │ • CachePadded<T> (128B)   │
-    │   (M=65537, divisionless) │                                 │ • Fixed-capacity Slab<T>  │
-    │ • P2C Least-Conn + EWMA   │                                 │ • Page-aligned BufferPool │
-    │ • RCU generation-checked  │                                 │ • cntvct_el0 (0-syscall   │
-    │   worker-local snapshots  │                                 │   1ns hardware clock)     │
-    │ • Active TCP health probe │                                 │ • Apple P-core QoS /      │
-    │   + passive circuit break │                                 │   Linux sched_setaffinity │
-    └───────────────────────────┘                                 └───────────────────────────┘
-```
+![Tetrux Tier-0 L4 Architecture](docs/diagrams/tetrux-architecture.svg)
+
+*Editable Excalidraw source: [docs/diagrams/tetrux-architecture.excalidraw](docs/diagrams/tetrux-architecture.excalidraw)*
 
 ### Key Engineering Techniques
 
@@ -76,6 +41,40 @@
 ## Benchmarks
 
 Measured on **Apple M3 Pro (11 cores: 5 P-cores + 6 E-cores, 128B L1 cache lines, macOS Darwin 27.0.0, `rustc 1.91.1 --release` with `lto = "fat"`)**:
+
+### Head-to-Head vs Open-Source L4 Load Balancers (`--suite compare`)
+
+Every proxy ran as its own **isolated OS process** with **4 workers** against the exact same 4 non-blocking Rust backends (`kqueue` TCP / `recvmsg_x` UDP), 64 KiB proxy/socket buffers, 3.0s timed runs after warmup, and full process-tree RSS accounting (master + all workers):
+
+![Tetrux vs HAProxy vs NGINX vs Envoy Benchmarks](docs/diagrams/tetrux-benchmarks.svg)
+
+*Editable Excalidraw source: [docs/diagrams/tetrux-benchmarks.excalidraw](docs/diagrams/tetrux-benchmarks.excalidraw)*
+
+#### L4 TCP Head-to-Head (4 Workers, Isolated Processes)
+
+| Proxy | Binary Size | TCP Bulk (8x64 KiB) | Max-Rate RPC (32c, 256B) | Max RPC p50 / p99 / p99.9 | Open-Loop 20k RPS p99 / p99.9 | RSS @ 1,000 Conns (Delta/Conn) |
+|---|---:|---:|---:|---:|---:|---:|
+| **Tetrux (busy-poll 150µs)** | **0.73 MB** | **36.29 Gbps** | 107,906 RPS | 286.7 / 573.4 / **1,212.4 µs** | 3,080.2 / 6,946.8 µs | **4.75 MiB (0.05 KB/c)** |
+| **Tetrux (interrupt 0µs)** | **0.73 MB** | **36.05 Gbps** | **112,161 RPS** | 270.3 / **540.7** / 1,736.7 µs | 671.7 / **1,343.5 µs** | **4.89 MiB (0.05 KB/c)** |
+| **HAProxy 3.4** (`mode tcp`, 4t) | 4.40 MB | 28.32 Gbps | 106,267 RPS | 286.7 / 671.7 / 2,162.7 µs | 10,223.6 / 20,447.2 µs | 25.81 MiB (4.30 KB/c) |
+| **NGINX 1.31** (`stream`, 4w) | 1.40 MB | 28.17 Gbps | 110,496 RPS | **258.0** / 704.5 / 1,736.7 µs | 901.1 / 9,175.0 µs | 53.36 MiB (34.99 KB/c) |
+| **Envoy 1.38** (`tcp_proxy`, 4w) | 103.0 MB | 30.00 Gbps | 98,424 RPS | 303.1 / 802.8 / 1,802.2 µs | **573.4** / 1,409.0 µs | 59.03 MiB (16.27 KB/c) |
+
+#### L4 UDP Head-to-Head (4 Clients x 32-Pkt Burst, 128B Payload)
+
+| Proxy | Throughput | p50 | p99 | p99.9 | Process RSS | Notes |
+|---|---:|---:|---:|---:|---:|---|
+| **Tetrux UDP (`recvmsg_x` batch)** | **281,125 PPS** | **835.6 µs** | **1,409.0 µs** | 2,555.9 µs | **3.06 MiB** | **+59.3% PPS vs NGINX, +70.4% vs Envoy** |
+| **Tetrux UDP (unbatched)** | 226,452 PPS | 1,081.3 µs | 1,540.1 µs | **1,802.2 µs** | **2.92 MiB** | Single-datagram `recvfrom`/`sendto` |
+| **NGINX 1.31** (`stream` UDP) | 176,483 PPS | 1,212.4 µs | 2,687.0 µs | 3,342.3 µs | 8.94 MiB | 2.9x higher RSS, 1.9x higher p99 |
+| **Envoy 1.38** (`udp_proxy`) | 165,008 PPS | 1,278.0 µs | 3,735.6 µs | 24,641.5 µs | 37.84 MiB | 12.4x higher RSS, 2.7x higher p99 |
+| **HAProxy 3.4** | N/A | N/A | N/A | N/A | N/A | TCP-only (no L4 UDP proxy) |
+
+#### Why Tetrux Outperformed (and Honest Tradeoffs)
+
+- **Bufferless L1-hot fast path & lazy `BufferPool` lease:** Each worker reuses one L1/L2-hot 64 KiB scratch buffer (`read()` -> immediate `write()`) and allocates **0 bytes of per-connection I/O buffer** unless `EAGAIN` backpressure occurs, driving both the +21% to +29% TCP bulk lead and the 5.4x to 12.4x smaller RSS at 1,000 live connections.
+- **Minimal kernel transitions & Darwin vector UDP:** Batched `kevent` changelists, short-read fast exit (skipping trailing `EAGAIN` reads on small RPCs), ARM64 `cntvct_el0` 0-syscall timestamps, and native macOS `recvmsg_x`/`sendmsg_x` (64-datagram batching) eliminate user/kernel mode switches.
+- **Honest scope & OS caveats:** HAProxy, NGINX, and Envoy carry full L7/TLS/HTTP2/HTTP3/gRPC/Wasm/xDS stacks that add per-connection overhead in exchange for broad L7 capabilities. On Linux, HAProxy also benefits from kernel zero-copy `splice()` for TCP bulk transfers, and Linux kernel-bypass engines (**Meta Katran**, **Cilium XDP**, **DPVS**, **IPVS**) require native Linux eBPF/XDP or DPDK NICs rather than macOS Darwin.
 
 ### Suite 1: Kernel-Bypass Zero-Copy UMEM L4 Engine (`0` Syscalls, `0` Copies, `0` Heap Allocs)
 
@@ -234,9 +233,9 @@ cargo build --release
 ### Run the Benchmark Suite
 ```bash
 ./target/release/tetrux-bench --suite all
-# Or run individual suites: bypass | tcp | rpc | mixed | burst | udp | memory | control
+# Or run individual suites: bypass | tcp | rpc | mixed | burst | udp | memory | control | compare
 ./target/release/tetrux-bench --suite bypass
-./target/release/tetrux-bench --suite control
+./target/release/tetrux-bench --suite compare   # Head-to-head vs HAProxy, NGINX, Envoy
 ```
 
 ### Run Tetrux L4 Load Balancer CLI
