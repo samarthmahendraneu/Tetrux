@@ -1,0 +1,195 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <style>
+      .t-title { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif; font-weight: 700; fill: #1d1d1f; }
+      .t-sub   { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; font-weight: 400; fill: #6e6e73; }
+      .t-lbl   { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; font-weight: 600; fill: #1d1d1f; }
+      .t-mono  { font-family: "SF Mono", Menlo, Consolas, monospace; font-weight: 500; }
+      .t-pill  { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif; font-weight: 600; }
+    </style>
+    <filter id="cardShadow" x="-10%" y="-10%" width="125%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <linearGradient id="aluGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f1f3f7"/><stop offset="50%" stop-color="#dde1e8"/><stop offset="100%" stop-color="#c3c9d4"/>
+    </linearGradient>
+    <linearGradient id="rackGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5a6577"/><stop offset="100%" stop-color="#2e3748"/>
+    </linearGradient>
+    <linearGradient id="screenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1c2438"/><stop offset="100%" stop-color="#0f1422"/>
+    </linearGradient>
+    <linearGradient id="crimsonGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f87171"/><stop offset="55%" stop-color="#b83b28"/><stop offset="100%" stop-color="#7f1d1d"/>
+    </linearGradient>
+    <linearGradient id="amberGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fde68a"/><stop offset="55%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <linearGradient id="blueGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#bfdbfe"/><stop offset="55%" stop-color="#3b82f6"/><stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+    <linearGradient id="greenGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#bbf7d0"/><stop offset="55%" stop-color="#22c55e"/><stop offset="100%" stop-color="#15803d"/>
+    </linearGradient>
+    <linearGradient id="violetGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e9d5ff"/><stop offset="55%" stop-color="#8b5cf6"/><stop offset="100%" stop-color="#5b21b6"/>
+    </linearGradient>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#0071e3"/></marker>
+    <marker id="arrCrimson" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#b83b28"/></marker>
+    <marker id="arrAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#b45309"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#15803d"/></marker>
+    <marker id="arrViolet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#6d28d9"/></marker>
+    <marker id="arrSlate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#475569"/></marker>
+  </defs>
+<rect x="0" y="0" width="1280" height="720" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+<rect x="20" y="16" width="1240" height="64" rx="10" fill="#fbfbfd" stroke="#ebedf2" stroke-width="1"/>
+<rect x="20" y="16" width="5" height="64" rx="2.5" fill="#b83b28"/>
+<text x="40" y="42" class="t-title" font-size="18.5">Kernel-Bypass Zero-Copy UMEM Datapath &amp; Monomorphized Forwarding Modes</text>
+<text x="40" y="64" class="t-sub" font-size="12">AF_XDP / DPDK model (src/engine/bypass.rs &amp; linux_bypass.rs) • 64-pkt burst prefetch • O(1) RFC 1624 csum • 0 heap allocations</text>
+<rect x="24" y="96" width="268" height="412" rx="14" fill="#fff5f5" stroke="#b83b28" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="6,5"/>
+<text x="38" y="118" class="t-pill" font-size="10.5" fill="#b83b28" letter-spacing="0.06em">LINUX NIC DRIVER &amp; XDP EBPF</text>
+<rect x="316" y="96" width="560" height="412" rx="14" fill="#f8fbff" stroke="#0071e3" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="6,5"/>
+<text x="330" y="118" class="t-pill" font-size="10.5" fill="#0071e3" letter-spacing="0.06em">USERSPACE ZERO-COPY UMEM &amp; PMD CORE</text>
+<rect x="900" y="96" width="356" height="412" rx="14" fill="#f4fbf6" stroke="#15803d" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="6,5"/>
+<text x="914" y="118" class="t-pill" font-size="10.5" fill="#15803d" letter-spacing="0.06em">CONST-GENERIC FORWARDING MODES</text>
+<rect x="24" y="526" width="1232" height="174" rx="14" fill="#f8fafc" stroke="#475569" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="6,5"/>
+<text x="38" y="548" class="t-pill" font-size="10.5" fill="#475569" letter-spacing="0.06em">UMEMARENA 2048B FRAME LAYOUT (ZERO-COPY HEADROOM PREPENDING)</text>
+<g transform="translate(90,144)" filter="url(#cardShadow)">
+<rect x="0" y="6" width="134" height="74" rx="8" fill="url(#rackGrad)" stroke="#1e293b" stroke-width="1.6"/>
+<rect x="-6" y="16" width="10" height="22" rx="2" fill="url(#aluGrad)" stroke="#64748b" stroke-width="1.2"/>
+<rect x="-6" y="44" width="10" height="22" rx="2" fill="url(#aluGrad)" stroke="#64748b" stroke-width="1.2"/>
+<rect x="14" y="18" width="48" height="48" rx="6" fill="#0f172a" stroke="#b83b28" stroke-width="1.8"/>
+<text x="38" y="46" text-anchor="middle" class="t-mono" font-size="10.5" font-weight="700" fill="#fca5a5">XDP</text>
+<rect x="70" y="20" width="52" height="17" rx="3" fill="#111827" stroke="#64748b" stroke-width="1"/>
+<rect x="70" y="44" width="52" height="17" rx="3" fill="#111827" stroke="#64748b" stroke-width="1"/>
+<circle cx="114" cy="28.5" r="3" fill="#22c55e"/>
+<circle cx="114" cy="52.5" r="3" fill="#ef4444"/>
+<rect x="18" y="80" width="11" height="10" rx="1.5" fill="#d97706"/>
+<rect x="35" y="80" width="11" height="10" rx="1.5" fill="#d97706"/>
+<rect x="52" y="80" width="11" height="10" rx="1.5" fill="#d97706"/>
+<rect x="69" y="80" width="11" height="10" rx="1.5" fill="#d97706"/>
+<rect x="86" y="80" width="11" height="10" rx="1.5" fill="#d97706"/>
+<rect x="103" y="80" width="11" height="10" rx="1.5" fill="#d97706"/>
+</g>
+<text x="157" y="252" text-anchor="middle" class="t-lbl" font-size="12">NIC RX Queue + XDP</text>
+<text x="157" y="268" text-anchor="middle" class="t-mono" font-size="9.8" fill="#6e6e73">ebpf/tetrux_xdp.c</text>
+<g filter="url(#cardShadow)"><rect x="42" y="296" width="232" height="192" rx="12" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.2"/><rect x="42" y="296" width="232" height="4" rx="2" fill="#b83b28"/></g>
+<text x="56" y="320" class="t-lbl" font-size="12" fill="#b83b28">eBPF Map Decisions (Pre-sk_buff)</text>
+<text x="56" y="340" class="t-mono" font-size="10" fill="#374151">blocklist_map (65,536) -&gt; XDP_DROP</text>
+<text x="56" y="357" class="t-mono" font-size="10" fill="#374151">vip_map (4,096 TCP/UDP) -&gt; match</text>
+<text x="56" y="374" class="t-mono" font-size="10" fill="#374151">xsks_map (128 queues) -&gt; REDIRECT</text>
+<text x="56" y="391" class="t-mono" font-size="10" fill="#374151">ARP / BGP / SSH -&gt; XDP_PASS</text>
+<text x="56" y="408" class="t-mono" font-size="10" fill="#374151">stats_map (PERCPU_ARRAY x4)</text>
+<text x="56" y="425" class="t-mono" font-size="10" fill="#374151">802.1Q VLAN unwrap supported</text>
+<text x="56" y="442" class="t-mono" font-size="10" fill="#374151">XDP_RING_NEED_WAKEUP kick</text>
+<g transform="translate(340,144)" filter="url(#cardShadow)">
+<rect x="0" y="0" width="148" height="50" rx="11" fill="#ffffff" stroke="#0071e3" stroke-width="1.8"/>
+<rect x="10" y="9" width="27" height="32" rx="6" fill="url(#blueGrad)" stroke="#0071e3" stroke-width="1"/>
+<text x="23.5" y="29" text-anchor="middle" class="t-mono" font-size="9.2" fill="#ffffff">D0</text>
+<rect x="43" y="9" width="27" height="32" rx="6" fill="url(#blueGrad)" stroke="#0071e3" stroke-width="1"/>
+<text x="56.5" y="29" text-anchor="middle" class="t-mono" font-size="9.2" fill="#ffffff">D1</text>
+<rect x="76" y="9" width="27" height="32" rx="6" fill="url(#blueGrad)" stroke="#0071e3" stroke-width="1"/>
+<text x="89.5" y="29" text-anchor="middle" class="t-mono" font-size="9.2" fill="#ffffff">D2</text>
+<rect x="109" y="9" width="27" height="32" rx="6" fill="url(#blueGrad)" stroke="#0071e3" stroke-width="1"/>
+<text x="122.5" y="29" text-anchor="middle" class="t-mono" font-size="9.2" fill="#ffffff">D63</text>
+</g>
+<text x="414" y="212" text-anchor="middle" class="t-lbl" font-size="12">RX SPSC Ring</text>
+<text x="414" y="228" text-anchor="middle" class="t-mono" font-size="9.8" fill="#6e6e73">16B PacketDesc (128B pad)</text>
+<g transform="translate(550,134)" filter="url(#cardShadow)">
+<rect x="17" y="0" width="6" height="11" rx="1.5" fill="#d97706"/>
+<rect x="17" y="87" width="6" height="11" rx="1.5" fill="#d97706"/>
+<rect x="0" y="17" width="11" height="6" rx="1.5" fill="#d97706"/>
+<rect x="87" y="17" width="11" height="6" rx="1.5" fill="#d97706"/>
+<rect x="35" y="0" width="6" height="11" rx="1.5" fill="#d97706"/>
+<rect x="35" y="87" width="6" height="11" rx="1.5" fill="#d97706"/>
+<rect x="0" y="35" width="11" height="6" rx="1.5" fill="#d97706"/>
+<rect x="87" y="35" width="11" height="6" rx="1.5" fill="#d97706"/>
+<rect x="53" y="0" width="6" height="11" rx="1.5" fill="#d97706"/>
+<rect x="53" y="87" width="6" height="11" rx="1.5" fill="#d97706"/>
+<rect x="0" y="53" width="11" height="6" rx="1.5" fill="#d97706"/>
+<rect x="87" y="53" width="11" height="6" rx="1.5" fill="#d97706"/>
+<rect x="71" y="0" width="6" height="11" rx="1.5" fill="#d97706"/>
+<rect x="71" y="87" width="6" height="11" rx="1.5" fill="#d97706"/>
+<rect x="0" y="71" width="11" height="6" rx="1.5" fill="#d97706"/>
+<rect x="87" y="71" width="11" height="6" rx="1.5" fill="#d97706"/>
+<rect x="9" y="9" width="80" height="80" rx="11" fill="url(#rackGrad)" stroke="#1e293b" stroke-width="1.8"/>
+<rect x="20" y="20" width="58" height="58" rx="7" fill="#0f172a" stroke="#b83b28" stroke-width="1.8"/>
+<text x="49" y="53" text-anchor="middle" class="t-mono" font-size="10.5" font-weight="700" fill="#e2e8f0">PMD</text>
+</g>
+<text x="599" y="249" text-anchor="middle" class="t-lbl" font-size="12">BypassWorker&lt;MODE&gt;</text>
+<text x="599" y="265" text-anchor="middle" class="t-mono" font-size="9.8" fill="#6e6e73">poll_burst_mode&lt;MODE&gt;</text>
+<g transform="translate(706,144)" filter="url(#cardShadow)">
+<rect x="0" y="0" width="148" height="50" rx="11" fill="#ffffff" stroke="#15803d" stroke-width="1.8"/>
+<rect x="10" y="9" width="27" height="32" rx="6" fill="url(#greenGrad)" stroke="#15803d" stroke-width="1"/>
+<text x="23.5" y="29" text-anchor="middle" class="t-mono" font-size="9.2" fill="#ffffff">T0</text>
+<rect x="43" y="9" width="27" height="32" rx="6" fill="url(#greenGrad)" stroke="#15803d" stroke-width="1"/>
+<text x="56.5" y="29" text-anchor="middle" class="t-mono" font-size="9.2" fill="#ffffff">T1</text>
+<rect x="76" y="9" width="27" height="32" rx="6" fill="url(#greenGrad)" stroke="#15803d" stroke-width="1"/>
+<text x="89.5" y="29" text-anchor="middle" class="t-mono" font-size="9.2" fill="#ffffff">T2</text>
+<rect x="109" y="9" width="27" height="32" rx="6" fill="url(#greenGrad)" stroke="#15803d" stroke-width="1"/>
+<text x="122.5" y="29" text-anchor="middle" class="t-mono" font-size="9.2" fill="#ffffff">T63</text>
+</g>
+<text x="780" y="212" text-anchor="middle" class="t-lbl" font-size="12">TX SPSC Ring</text>
+<text x="780" y="228" text-anchor="middle" class="t-mono" font-size="9.8" fill="#6e6e73">1 Release store / burst</text>
+<g filter="url(#cardShadow)"><rect x="340" y="296" width="250" height="192" rx="12" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.2"/><rect x="340" y="296" width="250" height="4" rx="2" fill="#0071e3"/></g>
+<text x="354" y="320" class="t-lbl" font-size="12" fill="#0071e3">Burst Loop &amp; Prefetch Pipeline</text>
+<text x="354" y="340" class="t-mono" font-size="10" fill="#374151">BURST_SIZE = 64 descriptors/pop</text>
+<text x="354" y="357" class="t-mono" font-size="10" fill="#374151">L1 write prefetch lookahead = 4</text>
+<text x="354" y="374" class="t-mono" font-size="10" fill="#374151">  ARM64: prfm pstl1keep</text>
+<text x="354" y="391" class="t-mono" font-size="10" fill="#374151">  x86_64: _mm_prefetch(T0)</text>
+<text x="354" y="408" class="t-mono" font-size="10" fill="#374151">Fast check: Eth=0x0800 &amp; IHL=5</text>
+<text x="354" y="425" class="t-mono" font-size="10" fill="#374151">#[cold] split: VLAN/ARP/IPv6</text>
+<text x="354" y="442" class="t-mono" font-size="10" fill="#374151">Hoisted ARP &amp; clock per burst</text>
+<g filter="url(#cardShadow)"><rect x="608" y="296" width="248" height="192" rx="12" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.2"/><rect x="608" y="296" width="248" height="4" rx="2" fill="#6d28d9"/></g>
+<text x="622" y="320" class="t-lbl" font-size="12" fill="#6d28d9">Worker-Local Fast Lookups</text>
+<text x="622" y="340" class="t-mono" font-size="10" fill="#374151">ConntrackTable (64B entries)</text>
+<text x="622" y="357" class="t-mono" font-size="10" fill="#374151">  1-compare expires_ns hit</text>
+<text x="622" y="374" class="t-mono" font-size="10" fill="#374151">  SYN-flood never evicts Estab</text>
+<text x="622" y="391" class="t-mono" font-size="10" fill="#374151">WorkerSelector (Maglev M=65537)</text>
+<text x="622" y="408" class="t-mono" font-size="10" fill="#374151">  fast_mod_65537 (0 divisions)</text>
+<text x="622" y="425" class="t-mono" font-size="10" fill="#374151">ArpTable RCU gen (0.3 ns check)</text>
+<text x="622" y="442" class="t-mono" font-size="10" fill="#374151">RFC 1624 csum_replace16/32</text>
+<g filter="url(#cardShadow)"><rect x="920" y="132" width="316" height="80" rx="12" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.2"/><rect x="920" y="132" width="316" height="4" rx="2" fill="#15803d"/></g>
+<text x="934" y="156" class="t-lbl" font-size="12" fill="#15803d">MODE_DSR (L2 MAC Rewrite)</text>
+<text x="934" y="176" class="t-mono" font-size="10" fill="#374151">9.0 ns/pkt • 111.26 Mpps (1c) • 230.9 Mpps (4c)</text>
+<text x="934" y="193" class="t-mono" font-size="10" fill="#374151">Rewrites dst/src MAC; IPv4 &amp; IPv6 DSR</text>
+<g filter="url(#cardShadow)"><rect x="920" y="224" width="316" height="80" rx="12" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.2"/><rect x="920" y="224" width="316" height="4" rx="2" fill="#0071e3"/></g>
+<text x="934" y="248" class="t-lbl" font-size="12" fill="#0071e3">MODE_DSR_IPIP (RFC 2003 Encap)</text>
+<text x="934" y="268" class="t-mono" font-size="10" fill="#374151">9.9 ns/pkt • 100.51 Mpps (1c) • 211.9 Mpps (4c)</text>
+<text x="934" y="285" class="t-mono" font-size="10" fill="#374151">Prepends 20B outer IPv4 into 64B headroom + MTU</text>
+<g filter="url(#cardShadow)"><rect x="920" y="316" width="316" height="80" rx="12" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.2"/><rect x="920" y="316" width="316" height="4" rx="2" fill="#b45309"/></g>
+<text x="934" y="340" class="t-lbl" font-size="12" fill="#b45309">MODE_NAT (Forward L4 DNAT)</text>
+<text x="934" y="360" class="t-mono" font-size="10" fill="#374151">13.6 ns/pkt • 73.35 Mpps (1c) • 141.4 Mpps (2c)</text>
+<text x="934" y="377" class="t-mono" font-size="10" fill="#374151">Rewrites dst IP/port + O(1) RFC 1624 L3/L4 csum</text>
+<g filter="url(#cardShadow)"><rect x="920" y="408" width="316" height="80" rx="12" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.2"/><rect x="920" y="408" width="316" height="4" rx="2" fill="#6d28d9"/></g>
+<text x="934" y="432" class="t-lbl" font-size="12" fill="#6d28d9">MODE_FULL_NAT (Bidir DNAT+SNAT)</text>
+<text x="934" y="452" class="t-mono" font-size="10" fill="#374151">15.0 ns/pkt • 66.55 Mpps (1c) • rev_conntrack</text>
+<text x="934" y="469" class="t-mono" font-size="10" fill="#374151">Symmetric SNAT/DNAT + return-path reverse NAT</text>
+<rect x="48" y="564" width="148" height="74" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.6"/>
+<text x="122.0" y="592" text-anchor="middle" class="t-lbl" font-size="11.2" fill="#475569">Headroom TS</text>
+<text x="122.0" y="614" text-anchor="middle" class="t-mono" font-size="9.5" fill="#374151">8B (base+0..8)</text>
+<rect x="198" y="564" width="210" height="74" rx="8" fill="#fee2e2" stroke="#b83b28" stroke-width="1.6"/>
+<text x="303.0" y="592" text-anchor="middle" class="t-lbl" font-size="11.2" fill="#b83b28">IPIP / GRE Headroom</text>
+<text x="303.0" y="614" text-anchor="middle" class="t-mono" font-size="9.5" fill="#374151">56B free (20B outer IPv4)</text>
+<rect x="410" y="564" width="140" height="74" rx="8" fill="#dbeafe" stroke="#0071e3" stroke-width="1.6"/>
+<text x="480.0" y="592" text-anchor="middle" class="t-lbl" font-size="11.2" fill="#0071e3">Eth Header</text>
+<text x="480.0" y="614" text-anchor="middle" class="t-mono" font-size="9.5" fill="#374151">14B (desc.addr)</text>
+<rect x="552" y="564" width="160" height="74" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<text x="632.0" y="592" text-anchor="middle" class="t-lbl" font-size="11.2" fill="#15803d">Inner IPv4</text>
+<text x="632.0" y="614" text-anchor="middle" class="t-mono" font-size="9.5" fill="#374151">20B (IHL=5)</text>
+<rect x="714" y="564" width="160" height="74" rx="8" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.6"/>
+<text x="794.0" y="592" text-anchor="middle" class="t-lbl" font-size="11.2" fill="#6d28d9">TCP / UDP L4</text>
+<text x="794.0" y="614" text-anchor="middle" class="t-mono" font-size="9.5" fill="#374151">20B / 8B</text>
+<rect x="876" y="564" width="356" height="74" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/>
+<text x="1054.0" y="592" text-anchor="middle" class="t-lbl" font-size="11.2" fill="#b45309">Untouched Packet Payload (Zero-Copy DMA)</text>
+<text x="1054.0" y="614" text-anchor="middle" class="t-mono" font-size="9.5" fill="#374151">remains in page-aligned mmap UmemArena (up to 2048B stride)</text>
+<rect x="198" y="654" width="520.0" height="22" rx="11" fill="#fff1f2" stroke="#b83b28" stroke-opacity="0.35" stroke-width="1"/>
+<text x="458.0" y="669.0" text-anchor="middle" class="t-pill" font-size="10.2" fill="#b83b28">DSR IPIP shifts desc.addr -= 20, desc.len += 20 (0 payload bytes copied!)</text>
+<rect x="748" y="654" width="484.0" height="22" rx="11" fill="#f1f5f9" stroke="#475569" stroke-opacity="0.35" stroke-width="1"/>
+<text x="990.0" y="669.0" text-anchor="middle" class="t-pill" font-size="10.2" fill="#475569">Linux ABI verified: XdpUmemReg=32B, XdpMmapOffsets=128B, IoUringSqe=64B</text>
+<path d="M 228 178 L 334 170" fill="none" stroke="#b83b28" stroke-width="2.1" marker-end="url(#arrCrimson)" stroke-linecap="round"/>
+<path d="M 492 170 L 544 178" fill="none" stroke="#0071e3" stroke-width="2.1" marker-end="url(#arrBlue)" stroke-linecap="round"/>
+<path d="M 652 178 L 700 170" fill="none" stroke="#15803d" stroke-width="2.1" marker-end="url(#arrGreen)" stroke-linecap="round"/>
+<path d="M 858 170 L 914 170" fill="none" stroke="#15803d" stroke-width="2.1" marker-end="url(#arrGreen)" stroke-linecap="round"/>
+<path d="M 599 274 L 599 294" fill="none" stroke="#6d28d9" stroke-width="2.1" marker-start="url(#arrViolet)" marker-end="url(#arrViolet)" stroke-linecap="round"/>
+</svg>

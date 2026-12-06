@@ -1,0 +1,206 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <style>
+      .t-title { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif; font-weight: 700; fill: #1d1d1f; }
+      .t-sub   { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; font-weight: 400; fill: #6e6e73; }
+      .t-lbl   { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; font-weight: 600; fill: #1d1d1f; }
+      .t-mono  { font-family: "SF Mono", Menlo, Consolas, monospace; font-weight: 500; }
+      .t-pill  { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif; font-weight: 600; }
+    </style>
+    <filter id="cardShadow" x="-10%" y="-10%" width="125%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <linearGradient id="aluGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f1f3f7"/><stop offset="50%" stop-color="#dde1e8"/><stop offset="100%" stop-color="#c3c9d4"/>
+    </linearGradient>
+    <linearGradient id="rackGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5a6577"/><stop offset="100%" stop-color="#2e3748"/>
+    </linearGradient>
+    <linearGradient id="screenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1c2438"/><stop offset="100%" stop-color="#0f1422"/>
+    </linearGradient>
+    <linearGradient id="crimsonGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f87171"/><stop offset="55%" stop-color="#b83b28"/><stop offset="100%" stop-color="#7f1d1d"/>
+    </linearGradient>
+    <linearGradient id="amberGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fde68a"/><stop offset="55%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <linearGradient id="blueGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#bfdbfe"/><stop offset="55%" stop-color="#3b82f6"/><stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+    <linearGradient id="greenGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#bbf7d0"/><stop offset="55%" stop-color="#22c55e"/><stop offset="100%" stop-color="#15803d"/>
+    </linearGradient>
+    <linearGradient id="violetGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e9d5ff"/><stop offset="55%" stop-color="#8b5cf6"/><stop offset="100%" stop-color="#5b21b6"/>
+    </linearGradient>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#0071e3"/></marker>
+    <marker id="arrCrimson" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#b83b28"/></marker>
+    <marker id="arrAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#b45309"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#15803d"/></marker>
+    <marker id="arrViolet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#6d28d9"/></marker>
+    <marker id="arrSlate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#475569"/></marker>
+  </defs>
+<rect x="0" y="0" width="1280" height="720" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+<rect x="20" y="16" width="1240" height="64" rx="10" fill="#fbfbfd" stroke="#ebedf2" stroke-width="1"/>
+<rect x="20" y="16" width="5" height="64" rx="2.5" fill="#0071e3"/>
+<text x="40" y="42" class="t-title" font-size="18.5">Thread-Per-Core TCP Engine, Mouse-First Scheduler &amp; Bufferless Memory</text>
+<text x="40" y="64" class="t-sub" font-size="12">src/engine/tcp.rs &amp; src/mem/slab.rs • Single-syscall kevent changelist • 4.75 MiB RSS @ 1,000 live connections (0.05 KB/conn delta)</text>
+<rect x="24" y="96" width="292" height="598" rx="14" fill="#f8fbff" stroke="#0071e3" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="6,5"/>
+<text x="38" y="118" class="t-pill" font-size="10.5" fill="#0071e3" letter-spacing="0.06em">ACCEPT &amp; COALESCED DISTRIBUTION</text>
+<rect x="340" y="96" width="464" height="598" rx="14" fill="#faf7ff" stroke="#6d28d9" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="6,5"/>
+<text x="354" y="118" class="t-pill" font-size="10.5" fill="#6d28d9" letter-spacing="0.06em">SHARED-NOTHING TCPWORKER EVENT LOOP</text>
+<rect x="828" y="96" width="428" height="598" rx="14" fill="#f4fbf6" stroke="#15803d" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="6,5"/>
+<text x="842" y="118" class="t-pill" font-size="10.5" fill="#15803d" letter-spacing="0.06em">ZERO-ALLOC FORWARDING &amp; MEMORY LAYOUT</text>
+<g transform="translate(92,138)" filter="url(#cardShadow)">
+<rect x="12" y="0" width="122" height="76" rx="8" fill="url(#aluGrad)" stroke="#8e96a4" stroke-width="1.5"/>
+<rect x="18" y="6" width="110" height="63" rx="4" fill="url(#screenGrad)"/>
+<rect x="63" y="6" width="20" height="4" rx="2" fill="#0b0d14"/>
+<rect x="24" y="15" width="26" height="47" rx="3" fill="#ffffff" fill-opacity="0.12"/>
+<rect x="55" y="15" width="67" height="18" rx="3" fill="#0071e3" fill-opacity="0.40"/>
+<rect x="55" y="38" width="31" height="24" rx="3" fill="#ffffff" fill-opacity="0.10"/>
+<rect x="91" y="38" width="31" height="24" rx="3" fill="#ffffff" fill-opacity="0.10"/>
+<polygon points="10,77 136,77 148,96 -2,96" fill="url(#aluGrad)" stroke="#8e96a4" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="20,80 126,80 132,88 14,88" fill="#2d3340"/>
+<rect x="58" y="90" width="30" height="4" rx="1.5" fill="#aeb6c4"/>
+</g>
+<text x="165" y="252" text-anchor="middle" class="t-lbl" font-size="12">TCP Listen Socket</text>
+<text x="165" y="268" text-anchor="middle" class="t-mono" font-size="9.8" fill="#6e6e73">backlog=4096 • TFO</text>
+<g filter="url(#cardShadow)"><rect x="42" y="292" width="256" height="152" rx="12" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.2"/><rect x="42" y="292" width="256" height="4" rx="2" fill="#0071e3"/></g>
+<text x="56" y="316" class="t-lbl" font-size="12" fill="#0071e3">ShardedAcceptor (macOS Default)</text>
+<text x="56" y="336" class="t-mono" font-size="10" fill="#374151">Drains ACCEPT_BATCH = 128 FDs/turn</text>
+<text x="56" y="353" class="t-mono" font-size="10" fill="#374151">Inherits O_NONBLOCK + TCP_NODELAY</text>
+<text x="56" y="370" class="t-mono" font-size="10" fill="#374151">  + SO_NOSIGPIPE (-4 syscalls/conn)</text>
+<text x="56" y="387" class="t-mono" font-size="10" fill="#374151">1 Release store / worker batch</text>
+<text x="56" y="404" class="t-mono" font-size="10" fill="#374151">Checks sleeping flag before wake()</text>
+<text x="56" y="421" class="t-mono" font-size="10" fill="#374151">80.7% EVFILT_USER wakeups skipped</text>
+<g transform="translate(96,468)" filter="url(#cardShadow)">
+<rect x="0" y="0" width="148" height="50" rx="11" fill="#ffffff" stroke="#0071e3" stroke-width="1.8"/>
+<rect x="10" y="9" width="27" height="32" rx="6" fill="url(#blueGrad)" stroke="#0071e3" stroke-width="1"/>
+<text x="23.5" y="29" text-anchor="middle" class="t-mono" font-size="9.2" fill="#ffffff">FD1</text>
+<rect x="43" y="9" width="27" height="32" rx="6" fill="url(#blueGrad)" stroke="#0071e3" stroke-width="1"/>
+<text x="56.5" y="29" text-anchor="middle" class="t-mono" font-size="9.2" fill="#ffffff">FD2</text>
+<rect x="76" y="9" width="27" height="32" rx="6" fill="url(#blueGrad)" stroke="#0071e3" stroke-width="1"/>
+<text x="89.5" y="29" text-anchor="middle" class="t-mono" font-size="9.2" fill="#ffffff">FD3</text>
+<rect x="109" y="9" width="27" height="32" rx="6" fill="url(#blueGrad)" stroke="#0071e3" stroke-width="1"/>
+<text x="122.5" y="29" text-anchor="middle" class="t-mono" font-size="9.2" fill="#ffffff">FDn</text>
+</g>
+<text x="170" y="536" text-anchor="middle" class="t-lbl" font-size="12">AcceptedFd SPSC Ring</text>
+<text x="170" y="552" text-anchor="middle" class="t-mono" font-size="9.8" fill="#6e6e73">cap=2048 • 128B padded</text>
+<g filter="url(#cardShadow)"><rect x="42" y="576" width="256" height="98" rx="12" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.2"/><rect x="42" y="576" width="256" height="4" rx="2" fill="#475569"/></g>
+<text x="56" y="600" class="t-lbl" font-size="12" fill="#475569">SO_REUSEPORT Mode (Linux Default)</text>
+<text x="56" y="620" class="t-mono" font-size="10" fill="#374151">Per-worker accept4(SOCK_NONBLOCK)</text>
+<text x="56" y="637" class="t-mono" font-size="10" fill="#374151">Kernel RSS hashes SYN across cores</text>
+<text x="56" y="654" class="t-mono" font-size="10" fill="#374151">sched_setaffinity 1:1 core pinning</text>
+<g transform="translate(522,134)" filter="url(#cardShadow)">
+<rect x="17" y="0" width="6" height="11" rx="1.5" fill="#d97706"/>
+<rect x="17" y="87" width="6" height="11" rx="1.5" fill="#d97706"/>
+<rect x="0" y="17" width="11" height="6" rx="1.5" fill="#d97706"/>
+<rect x="87" y="17" width="11" height="6" rx="1.5" fill="#d97706"/>
+<rect x="35" y="0" width="6" height="11" rx="1.5" fill="#d97706"/>
+<rect x="35" y="87" width="6" height="11" rx="1.5" fill="#d97706"/>
+<rect x="0" y="35" width="11" height="6" rx="1.5" fill="#d97706"/>
+<rect x="87" y="35" width="11" height="6" rx="1.5" fill="#d97706"/>
+<rect x="53" y="0" width="6" height="11" rx="1.5" fill="#d97706"/>
+<rect x="53" y="87" width="6" height="11" rx="1.5" fill="#d97706"/>
+<rect x="0" y="53" width="11" height="6" rx="1.5" fill="#d97706"/>
+<rect x="87" y="53" width="11" height="6" rx="1.5" fill="#d97706"/>
+<rect x="71" y="0" width="6" height="11" rx="1.5" fill="#d97706"/>
+<rect x="71" y="87" width="6" height="11" rx="1.5" fill="#d97706"/>
+<rect x="0" y="71" width="11" height="6" rx="1.5" fill="#d97706"/>
+<rect x="87" y="71" width="11" height="6" rx="1.5" fill="#d97706"/>
+<rect x="9" y="9" width="80" height="80" rx="11" fill="url(#rackGrad)" stroke="#1e293b" stroke-width="1.8"/>
+<rect x="20" y="20" width="58" height="58" rx="7" fill="#0f172a" stroke="#6d28d9" stroke-width="1.8"/>
+<text x="49" y="53" text-anchor="middle" class="t-mono" font-size="10.5" font-weight="700" fill="#e2e8f0">W0..W3</text>
+</g>
+<text x="571" y="249" text-anchor="middle" class="t-lbl" font-size="12">TcpWorker[wid]</text>
+<text x="571" y="265" text-anchor="middle" class="t-mono" font-size="9.8" fill="#6e6e73">P-core QoS • 0 locks</text>
+<g filter="url(#cardShadow)"><rect x="362" y="286" width="420" height="128" rx="12" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.2"/><rect x="362" y="286" width="420" height="4" rx="2" fill="#6d28d9"/></g>
+<text x="376" y="310" class="t-lbl" font-size="12" fill="#6d28d9">Batched Poller &amp; Adaptive Hybrid Busy-Poll</text>
+<text x="376" y="330" class="t-mono" font-size="10" fill="#374151">macOS kqueue: submits changelist + fetches events in 1 kevent()</text>
+<text x="376" y="347" class="t-mono" font-size="10" fill="#374151">Linux epoll: EPOLLET + EPOLLONESHOT write arming + eventfd wake</text>
+<text x="376" y="364" class="t-mono" font-size="10" fill="#374151">Exponential spin backoff: 2us -&gt; 4us -&gt; 8us -&gt; 16us (up to busy_poll_us)</text>
+<text x="376" y="381" class="t-mono" font-size="10" fill="#374151">Parks to 0.26% idle CPU via SeqCst sleeping barrier (0 lost wakeups)</text>
+<text x="376" y="398" class="t-mono" font-size="10" fill="#374151">ARM64 cntvct_el0 (~2 ns, 0 syscalls) drives timeouts &amp; spin window</text>
+<g filter="url(#cardShadow)"><rect x="362" y="434" width="420" height="124" rx="12" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.2"/><rect x="362" y="434" width="420" height="4" rx="2" fill="#b83b28"/></g>
+<text x="376" y="458" class="t-lbl" font-size="12" fill="#b83b28">Two-Tier Mouse-First Scheduler (-22.2% p99.9, -30.7% Max)</text>
+<text x="376" y="478" class="t-mono" font-size="10" fill="#374151">Tracks ewma_turn_bytes per connection (alpha = 1/4 per pump)</text>
+<text x="376" y="495" class="t-mono" font-size="10" fill="#374151">Pass 1 (Mouse &lt; 8192 B): dispatched immediately ahead of bulk I/O</text>
+<text x="376" y="512" class="t-mono" font-size="10" fill="#374151">Pass 2 (Elephant &gt;= 8192 B): deferred + capped at work_budget_bytes</text>
+<text x="376" y="529" class="t-mono" font-size="10" fill="#374151">Prevents 64 KiB bulk streams from HoL-blocking 256B RPCs</text>
+<g filter="url(#cardShadow)"><rect x="362" y="578" width="420" height="96" rx="12" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.2"/><rect x="362" y="578" width="420" height="4" rx="2" fill="#b45309"/></g>
+<text x="376" y="602" class="t-lbl" font-size="12" fill="#b45309">Admission Guards &amp; Client IP Preservation</text>
+<text x="376" y="622" class="t-mono" font-size="10" fill="#374151">PerIpLimiter: O(1) 16,384-slot token bucket + max_conns_per_ip</text>
+<text x="376" y="639" class="t-mono" font-size="10" fill="#374151">HAProxy PROXY Protocol v2: stack-encoded 28B IPv4 / 52B IPv6 header</text>
+<text x="376" y="656" class="t-mono" font-size="10" fill="#374151">TCP keepalive + idle connection reaper (idle_timeout_secs)</text>
+<g filter="url(#cardShadow)"><rect x="850" y="134" width="384" height="152" rx="12" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.2"/><rect x="850" y="134" width="384" height="4" rx="2" fill="#15803d"/></g>
+<text x="864" y="158" class="t-lbl" font-size="12" fill="#15803d">Fast Path: Bufferless L1-Hot Scratch (99%+ Writes)</text>
+<text x="864" y="178" class="t-mono" font-size="10" fill="#374151">1 worker-local 64 KiB scratch buffer stays hot in L1/L2</text>
+<text x="864" y="195" class="t-mono" font-size="10" fill="#374151">read_nb(src, scratch) -&gt; immediate write_nb(dst, scratch)</text>
+<text x="864" y="212" class="t-mono" font-size="10" fill="#374151">Short-read fast exit: if n &lt; chunk, skips EAGAIN read()</text>
+<text x="864" y="229" class="t-mono" font-size="10" fill="#374151">Zero per-connection I/O RAM leased during normal flow</text>
+<text x="864" y="246" class="t-mono" font-size="10" fill="#374151">c2b / b2c PooledRing stays NO_BUF (16B cursor only)</text>
+<g filter="url(#cardShadow)"><rect x="850" y="306" width="384" height="166" rx="12" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.2"/><rect x="850" y="306" width="384" height="4" rx="2" fill="#b45309"/></g>
+<text x="864" y="330" class="t-lbl" font-size="12" fill="#b45309">Slow Path: Lazy BufferPool Ring Lease (on EAGAIN)</text>
+<text x="864" y="350" class="t-mono" font-size="10" fill="#374151">Partial write or WouldBlock leases 1 page-aligned 64 KiB chunk</text>
+<text x="864" y="367" class="t-mono" font-size="10" fill="#374151">Arms EV_ONESHOT / EPOLLONESHOT write on dst_fd</text>
+<text x="864" y="384" class="t-mono" font-size="10" fill="#374151">Pauses src_fd read (EV_DISABLE) if free_space &lt; 4096 B</text>
+<text x="864" y="401" class="t-mono" font-size="10" fill="#374151">Flushes wraparound ring in 1 syscall via writev2_nb()</text>
+<text x="864" y="418" class="t-mono" font-size="10" fill="#374151">Immediately releases chunk -&gt; NO_BUF as soon as drained!</text>
+<text x="864" y="435" class="t-mono" font-size="10" fill="#374151">Enables 4.75 MiB RSS @ 1,000 conns (vs 25.8-59.0 MiB OSS)</text>
+<g transform="translate(864,510)" filter="url(#cardShadow)">
+<path d="M 0 13 V 70 A 50 13 0 0 0 100 70 V 13 Z" fill="#f0fdf4" stroke="#15803d" stroke-width="1.8"/>
+<ellipse cx="50" cy="13" rx="50" ry="13" fill="#ffffff" stroke="#15803d" stroke-width="1.8"/>
+<path d="M 0 32 A 50 12 0 0 0 100 32" fill="none" stroke="#15803d" stroke-opacity="0.45" stroke-width="1.3"/>
+<path d="M 0 51 A 50 12 0 0 0 100 51" fill="none" stroke="#15803d" stroke-opacity="0.45" stroke-width="1.3"/>
+</g>
+<text x="914" y="609" text-anchor="middle" class="t-lbl" font-size="12">Slab&lt;TcpConn&gt;</text>
+<text x="914" y="625" text-anchor="middle" class="t-mono" font-size="9.8" fill="#6e6e73">~96B/slot • intrusive</text>
+<g transform="translate(1090,502)" filter="url(#cardShadow)">
+<polygon points="10,-8 118,-8 110,0 0,0" fill="#64748b" stroke="#334155" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="110,0 118,-8 118,90 110,98" fill="#1e293b" stroke="#334155" stroke-width="1.2" stroke-linejoin="round"/>
+<rect x="0" y="0" width="110" height="98" rx="7" fill="url(#rackGrad)" stroke="#334155" stroke-width="1.5"/>
+<rect x="9" y="9" width="72" height="15" rx="3" fill="#111827" stroke="#64748b" stroke-width="1.2"/>
+<rect x="15" y="14" width="22" height="5" rx="1.5" fill="#334155"/>
+<circle cx="48" cy="16.5" r="1.2" fill="#475569"/>
+<circle cx="55" cy="16.5" r="1.2" fill="#475569"/>
+<circle cx="62" cy="16.5" r="1.2" fill="#475569"/>
+<circle cx="69" cy="16.5" r="1.2" fill="#475569"/>
+<circle cx="94" cy="16.5" r="3.4" fill="#22c55e"/>
+<circle cx="94" cy="16.5" r="5.8" fill="#22c55e" fill-opacity="0.22"/>
+<rect x="9" y="30" width="72" height="15" rx="3" fill="#111827" stroke="#64748b" stroke-width="1.2"/>
+<rect x="15" y="35" width="22" height="5" rx="1.5" fill="#334155"/>
+<circle cx="48" cy="37.5" r="1.2" fill="#475569"/>
+<circle cx="55" cy="37.5" r="1.2" fill="#475569"/>
+<circle cx="62" cy="37.5" r="1.2" fill="#475569"/>
+<circle cx="69" cy="37.5" r="1.2" fill="#475569"/>
+<circle cx="94" cy="37.5" r="3.4" fill="#22c55e"/>
+<circle cx="94" cy="37.5" r="5.8" fill="#22c55e" fill-opacity="0.22"/>
+<rect x="9" y="51" width="72" height="15" rx="3" fill="#111827" stroke="#64748b" stroke-width="1.2"/>
+<rect x="15" y="56" width="22" height="5" rx="1.5" fill="#334155"/>
+<circle cx="48" cy="58.5" r="1.2" fill="#475569"/>
+<circle cx="55" cy="58.5" r="1.2" fill="#475569"/>
+<circle cx="62" cy="58.5" r="1.2" fill="#475569"/>
+<circle cx="69" cy="58.5" r="1.2" fill="#475569"/>
+<circle cx="94" cy="58.5" r="3.4" fill="#22c55e"/>
+<circle cx="94" cy="58.5" r="5.8" fill="#22c55e" fill-opacity="0.22"/>
+<rect x="9" y="72" width="72" height="15" rx="3" fill="#111827" stroke="#64748b" stroke-width="1.2"/>
+<rect x="15" y="77" width="22" height="5" rx="1.5" fill="#334155"/>
+<circle cx="48" cy="79.5" r="1.2" fill="#475569"/>
+<circle cx="55" cy="79.5" r="1.2" fill="#475569"/>
+<circle cx="62" cy="79.5" r="1.2" fill="#475569"/>
+<circle cx="69" cy="79.5" r="1.2" fill="#475569"/>
+<circle cx="94" cy="79.5" r="3.4" fill="#22c55e"/>
+<circle cx="94" cy="79.5" r="5.8" fill="#22c55e" fill-opacity="0.22"/>
+</g>
+<text x="1147" y="618" text-anchor="middle" class="t-lbl" font-size="12">Backend Sockets</text>
+<text x="1147" y="634" text-anchor="middle" class="t-mono" font-size="9.8" fill="#6e6e73">non-blocking + NODELAY</text>
+<path d="M 165 268 L 165 288" fill="none" stroke="#0071e3" stroke-width="2.1" marker-end="url(#arrBlue)" stroke-linecap="round"/>
+<path d="M 165 446 L 165 464" fill="none" stroke="#0071e3" stroke-width="2.1" marker-end="url(#arrBlue)" stroke-linecap="round"/>
+<path d="M 248 492 C 304 492, 316 184, 516 184" fill="none" stroke="#0071e3" stroke-width="2.1" marker-end="url(#arrBlue)" stroke-linecap="round"/>
+<path d="M 571 264 L 571 282" fill="none" stroke="#6d28d9" stroke-width="2.1" marker-end="url(#arrViolet)" stroke-linecap="round"/>
+<path d="M 571 416 L 571 430" fill="none" stroke="#b83b28" stroke-width="2.1" marker-end="url(#arrCrimson)" stroke-linecap="round"/>
+<path d="M 786 350 L 844 210" fill="none" stroke="#15803d" stroke-width="2.1" marker-end="url(#arrGreen)" stroke-linecap="round"/>
+<path d="M 786 382 L 844 382" fill="none" stroke="#b45309" stroke-width="2.1" stroke-dasharray="6,4" marker-end="url(#arrAmber)" stroke-linecap="round"/>
+<path d="M 970 554 L 1084 554" fill="none" stroke="#15803d" stroke-width="2.1" marker-end="url(#arrGreen)" stroke-linecap="round"/>
+</svg>

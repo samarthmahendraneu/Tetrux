@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 740" width="1280" height="740">
+  <defs>
+    <style>
+      .t-title { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif; font-weight: 700; fill: #1d1d1f; }
+      .t-sub   { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; font-weight: 400; fill: #6e6e73; }
+      .t-lbl   { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; font-weight: 600; fill: #1d1d1f; }
+      .t-mono  { font-family: "SF Mono", Menlo, Consolas, monospace; font-weight: 500; }
+      .t-pill  { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif; font-weight: 600; }
+    </style>
+    <filter id="cardShadow" x="-10%" y="-10%" width="125%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <linearGradient id="aluGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f1f3f7"/><stop offset="50%" stop-color="#dde1e8"/><stop offset="100%" stop-color="#c3c9d4"/>
+    </linearGradient>
+    <linearGradient id="rackGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5a6577"/><stop offset="100%" stop-color="#2e3748"/>
+    </linearGradient>
+    <linearGradient id="screenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1c2438"/><stop offset="100%" stop-color="#0f1422"/>
+    </linearGradient>
+    <linearGradient id="crimsonGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f87171"/><stop offset="55%" stop-color="#b83b28"/><stop offset="100%" stop-color="#7f1d1d"/>
+    </linearGradient>
+    <linearGradient id="amberGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fde68a"/><stop offset="55%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <linearGradient id="blueGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#bfdbfe"/><stop offset="55%" stop-color="#3b82f6"/><stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+    <linearGradient id="greenGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#bbf7d0"/><stop offset="55%" stop-color="#22c55e"/><stop offset="100%" stop-color="#15803d"/>
+    </linearGradient>
+    <linearGradient id="violetGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e9d5ff"/><stop offset="55%" stop-color="#8b5cf6"/><stop offset="100%" stop-color="#5b21b6"/>
+    </linearGradient>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#0071e3"/></marker>
+    <marker id="arrCrimson" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#b83b28"/></marker>
+    <marker id="arrAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#b45309"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#15803d"/></marker>
+    <marker id="arrViolet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#6d28d9"/></marker>
+    <marker id="arrSlate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#475569"/></marker>
+  </defs>
+<rect x="0" y="0" width="1280" height="740" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+<rect x="20" y="16" width="1240" height="64" rx="10" fill="#fbfbfd" stroke="#ebedf2" stroke-width="1"/>
+<rect x="20" y="16" width="5" height="64" rx="2.5" fill="#15803d"/>
+<text x="40" y="42" class="t-title" font-size="18.5">Lock-Free RCU Routing, SYN-Shielded Conntrack &amp; Overload Protection</text>
+<text x="40" y="64" class="t-sub" font-size="12">src/lb/{balancer,maglev,conntrack,ratelimit,health}.rs • Zero hot-path locks • O(1) division-free selection • Fail-open panic mode</text>
+<rect x="24" y="96" width="1232" height="296" rx="14" fill="#f4fbf6" stroke="#15803d" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="6,5"/>
+<text x="38" y="118" class="t-pill" font-size="10.5" fill="#15803d" letter-spacing="0.06em">LOCK-FREE RCU BACKENDPOOL &amp; WEIGHTED SELECTION ALGORITHMS</text>
+<rect x="24" y="412" width="610" height="308" rx="14" fill="#fff5f5" stroke="#b83b28" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="6,5"/>
+<text x="38" y="434" class="t-pill" font-size="10.5" fill="#b83b28" letter-spacing="0.06em">SYN-FLOOD-SHIELDED 64B OPEN-ADDRESSED CONNTRACK</text>
+<rect x="656" y="412" width="600" height="308" rx="14" fill="#fffbeb" stroke="#b45309" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="6,5"/>
+<text x="670" y="434" class="t-pill" font-size="10.5" fill="#b45309" letter-spacing="0.06em">PARALLEL HEALTH PROBING, PANIC MODE &amp; RATE LIMITING</text>
+<g filter="url(#cardShadow)"><rect x="44" y="134" width="304" height="236" rx="12" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.2"/><rect x="44" y="134" width="304" height="4" rx="2" fill="#15803d"/></g>
+<text x="58" y="158" class="t-lbl" font-size="12" fill="#15803d">BackendPool (MAX_BACKENDS = 512)</text>
+<text x="58" y="178" class="t-mono" font-size="10" fill="#374151">Control-plane mutations rebuild snapshot</text>
+<text x="58" y="195" class="t-mono" font-size="10" fill="#374151">  off-dataplane under RwLock&lt;ControlState&gt;</text>
+<text x="58" y="212" class="t-mono" font-size="10" fill="#374151">Atomic generation: CachePadded&lt;AtomicU64&gt;</text>
+<text x="58" y="229" class="t-mono" font-size="10" fill="#374151">Fixed Box&lt;[SlotRuntime]&gt; (128B padded):</text>
+<text x="58" y="246" class="t-mono" font-size="10" fill="#374151">  active_conns, total_conns, healthy,</text>
+<text x="58" y="263" class="t-mono" font-size="10" fill="#374151">  ewma_connect_ns, consec_fail/success</text>
+<text x="58" y="280" class="t-mono" font-size="10" fill="#374151">Zero reallocations; O(1) slot indexing</text>
+<text x="58" y="297" class="t-mono" font-size="10" fill="#374151">Graceful drain keeps slot until active=0</text>
+<g transform="translate(392,168)" filter="url(#cardShadow)">
+<rect x="17" y="0" width="6" height="11" rx="1.5" fill="#d97706"/>
+<rect x="17" y="87" width="6" height="11" rx="1.5" fill="#d97706"/>
+<rect x="0" y="17" width="11" height="6" rx="1.5" fill="#d97706"/>
+<rect x="87" y="17" width="11" height="6" rx="1.5" fill="#d97706"/>
+<rect x="35" y="0" width="6" height="11" rx="1.5" fill="#d97706"/>
+<rect x="35" y="87" width="6" height="11" rx="1.5" fill="#d97706"/>
+<rect x="0" y="35" width="11" height="6" rx="1.5" fill="#d97706"/>
+<rect x="87" y="35" width="11" height="6" rx="1.5" fill="#d97706"/>
+<rect x="53" y="0" width="6" height="11" rx="1.5" fill="#d97706"/>
+<rect x="53" y="87" width="6" height="11" rx="1.5" fill="#d97706"/>
+<rect x="0" y="53" width="11" height="6" rx="1.5" fill="#d97706"/>
+<rect x="87" y="53" width="11" height="6" rx="1.5" fill="#d97706"/>
+<rect x="71" y="0" width="6" height="11" rx="1.5" fill="#d97706"/>
+<rect x="71" y="87" width="6" height="11" rx="1.5" fill="#d97706"/>
+<rect x="0" y="71" width="11" height="6" rx="1.5" fill="#d97706"/>
+<rect x="87" y="71" width="11" height="6" rx="1.5" fill="#d97706"/>
+<rect x="9" y="9" width="80" height="80" rx="11" fill="url(#rackGrad)" stroke="#1e293b" stroke-width="1.8"/>
+<rect x="20" y="20" width="58" height="58" rx="7" fill="#0f172a" stroke="#0071e3" stroke-width="1.8"/>
+<text x="49" y="53" text-anchor="middle" class="t-mono" font-size="10.5" font-weight="700" fill="#e2e8f0">RCU</text>
+</g>
+<text x="441" y="283" text-anchor="middle" class="t-lbl" font-size="12">WorkerSelector</text>
+<text x="441" y="299" text-anchor="middle" class="t-mono" font-size="9.8" fill="#6e6e73">local snap clone on gen</text>
+<g filter="url(#cardShadow)"><rect x="536" y="134" width="224" height="236" rx="12" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.2"/><rect x="536" y="134" width="224" height="4" rx="2" fill="#0071e3"/></g>
+<text x="550" y="158" class="t-lbl" font-size="12" fill="#0071e3">1. Weighted Maglev</text>
+<text x="550" y="178" class="t-mono" font-size="10" fill="#374151">Prime M = 65537 (131 KiB)</text>
+<text x="550" y="195" class="t-mono" font-size="10" fill="#374151">Fits cleanly in L2 cache</text>
+<text x="550" y="212" class="t-mono" font-size="10" fill="#374151">fast_mod_65537 (0 div!):</text>
+<text x="550" y="229" class="t-mono" font-size="10" fill="#374151">  2^16 == -1 (mod 65537)</text>
+<text x="550" y="246" class="t-mono" font-size="10" fill="#374151">GCD-normalized replicas</text>
+<text x="550" y="263" class="t-mono" font-size="10" fill="#374151">  capped &lt;= 256 (&lt;2 ms)</text>
+<text x="550" y="280" class="t-mono" font-size="10" fill="#374151">&lt;3% disruption on churn</text>
+<text x="550" y="297" class="t-mono" font-size="10" fill="#374151">O(1) ~2 ns flow lookup</text>
+<g filter="url(#cardShadow)"><rect x="778" y="134" width="226" height="236" rx="12" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.2"/><rect x="778" y="134" width="226" height="4" rx="2" fill="#6d28d9"/></g>
+<text x="792" y="158" class="t-lbl" font-size="12" fill="#6d28d9">2. Weighted P2C</text>
+<text x="792" y="178" class="t-mono" font-size="10" fill="#374151">O(1) Vose WeightedAlias</text>
+<text x="792" y="195" class="t-mono" font-size="10" fill="#374151">  Lemire fast-range coin</text>
+<text x="792" y="212" class="t-mono" font-size="10" fill="#374151">Samples 2 healthy slots</text>
+<text x="792" y="229" class="t-mono" font-size="10" fill="#374151">Scores effective load:</text>
+<text x="792" y="246" class="t-mono" font-size="10" fill="#374151">  active_conns / weight</text>
+<text x="792" y="263" class="t-mono" font-size="10" fill="#374151">  + ewma_connect_ns</text>
+<text x="792" y="280" class="t-mono" font-size="10" fill="#374151">Prevents herding onto</text>
+<text x="792" y="297" class="t-mono" font-size="10" fill="#374151">  slow/degraded backends</text>
+<g filter="url(#cardShadow)"><rect x="1022" y="134" width="214" height="236" rx="12" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.2"/><rect x="1022" y="134" width="214" height="4" rx="2" fill="#15803d"/></g>
+<text x="1036" y="158" class="t-lbl" font-size="12" fill="#15803d">3. Smooth WRR</text>
+<text x="1036" y="178" class="t-mono" font-size="10" fill="#374151">Nginx smooth interleaved</text>
+<text x="1036" y="195" class="t-mono" font-size="10" fill="#374151">  schedule (not bursty)</text>
+<text x="1036" y="212" class="t-mono" font-size="10" fill="#374151">Example [3,1] -&gt; 0,0,1,0</text>
+<text x="1036" y="229" class="t-mono" font-size="10" fill="#374151">GCD-reduced &amp; capped</text>
+<text x="1036" y="246" class="t-mono" font-size="10" fill="#374151">  at MAX_SCHED = 256</text>
+<text x="1036" y="263" class="t-mono" font-size="10" fill="#374151">O(1) per-worker cursor</text>
+<text x="1036" y="280" class="t-mono" font-size="10" fill="#374151">Weight 0 = soft-drain</text>
+<text x="1036" y="297" class="t-mono" font-size="10" fill="#374151">Weights 1..=1000 live</text>
+<polygon points="131.4,475.0 131.4,509.0 102.0,526.0 72.6,509.0 72.6,475.0 102.0,458.0" fill="url(#amberGrad)" stroke="#92400e" stroke-width="1.5"/>
+<text x="102" y="495.5" text-anchor="middle" class="t-mono" font-size="9.5" font-weight="700" fill="#ffffff">SYN 5s</text>
+<polygon points="275.2,474.0 275.2,510.0 244.0,528.0 212.8,510.0 212.8,474.0 244.0,456.0" fill="url(#greenGrad)" stroke="#166534" stroke-width="1.5"/>
+<text x="244" y="495.5" text-anchor="middle" class="t-mono" font-size="9.5" font-weight="700" fill="#ffffff">EST 300s</text>
+<polygon points="415.4,475.0 415.4,509.0 386.0,526.0 356.6,509.0 356.6,475.0 386.0,458.0" fill="url(#crimsonGrad)" stroke="#7f1d1d" stroke-width="1.5"/>
+<text x="386" y="495.5" text-anchor="middle" class="t-mono" font-size="9.5" font-weight="700" fill="#ffffff">CLS 15s</text>
+<polygon points="565.4,475.0 565.4,509.0 536.0,526.0 506.6,509.0 506.6,475.0 536.0,458.0" fill="url(#violetGrad)" stroke="#4c1d95" stroke-width="1.5"/>
+<text x="536" y="495.5" text-anchor="middle" class="t-mono" font-size="9.5" font-weight="700" fill="#ffffff">UDP 30s</text>
+<path d="M 138 492 L 204 492" fill="none" stroke="#15803d" stroke-width="2.1" marker-end="url(#arrGreen)" stroke-linecap="round"/>
+<path d="M 282 492 L 348 492" fill="none" stroke="#b83b28" stroke-width="2.1" marker-end="url(#arrCrimson)" stroke-linecap="round"/>
+<g filter="url(#cardShadow)"><rect x="44" y="548" width="570" height="152" rx="12" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.2"/><rect x="44" y="548" width="570" height="4" rx="2" fill="#b83b28"/></g>
+<text x="58" y="572" class="t-lbl" font-size="12" fill="#b83b28">64B Cache-Aligned ConntrackEntry (2 Entries / 128B L1 Line)</text>
+<text x="58" y="592" class="t-mono" font-size="10" fill="#374151">WyHash 128-bit wymix() 5-tuple hash • MAX_PROBE = 16 linear slots</text>
+<text x="58" y="609" class="t-mono" font-size="10" fill="#374151">Stores precomputed expires_ns -&gt; 1 unsigned compare (now_ns &gt;= expires_ns)</text>
+<text x="58" y="626" class="t-mono" font-size="10" fill="#374151">Eviction priority: 1) expired -&gt; 2) SYN_SEEN/CLOSING -&gt; 3) REFUSE if SYN!</text>
+<text x="58" y="643" class="t-mono" font-size="10" fill="#374151">ProtectedStatelessFallback: SYN flood NEVER evicts live Established flows</text>
+<text x="58" y="660" class="t-mono" font-size="10" fill="#374151">Falls back cleanly to deterministic stateless Maglev during SYN storms</text>
+<g filter="url(#cardShadow)"><rect x="676" y="448" width="276" height="252" rx="12" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.2"/><rect x="676" y="448" width="276" height="4" rx="2" fill="#b45309"/></g>
+<text x="690" y="472" class="t-lbl" font-size="12" fill="#b45309">Parallel Non-Blocking Health</text>
+<text x="690" y="492" class="t-mono" font-size="10" fill="#374151">1 Poller probes 100s in ~1 ms</text>
+<text x="690" y="509" class="t-mono" font-size="10" fill="#374151">ProbeMode::TcpConnect OR</text>
+<text x="690" y="526" class="t-mono" font-size="10" fill="#374151">  ProbeMode::HttpGet { path }</text>
+<text x="690" y="543" class="t-mono" font-size="10" fill="#374151">Hysteresis eliminates flapping:</text>
+<text x="690" y="560" class="t-mono" font-size="10" fill="#374151">  rise_threshold = 2 passes</text>
+<text x="690" y="577" class="t-mono" font-size="10" fill="#374151">  fall_threshold = 3 failures</text>
+<text x="690" y="594" class="t-mono" font-size="10" fill="#374151">+-10% interval jitter</text>
+<text x="690" y="611" class="t-mono" font-size="10" fill="#374151">Panic Mode (max_ejection_pct):</text>
+<text x="690" y="628" class="t-mono" font-size="10" fill="#374151">  &gt;50% unhealthy -&gt; fail-open</text>
+<text x="690" y="645" class="t-mono" font-size="10" fill="#374151">  routes across all eligible</text>
+<text x="690" y="662" class="t-mono" font-size="10" fill="#374151">  protects surviving backends</text>
+<g filter="url(#cardShadow)"><rect x="970" y="448" width="266" height="252" rx="12" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.2"/><rect x="970" y="448" width="266" height="4" rx="2" fill="#0071e3"/></g>
+<text x="984" y="472" class="t-lbl" font-size="12" fill="#0071e3">PerIpLimiter (O(1) Flood Guard)</text>
+<text x="984" y="492" class="t-mono" font-size="10" fill="#374151">Worker-local fixed IpBucket[]</text>
+<text x="984" y="509" class="t-mono" font-size="10" fill="#374151">  table_slots = 16,384 (0 alloc)</text>
+<text x="984" y="526" class="t-mono" font-size="10" fill="#374151">Fixed-point token bucket (x256)</text>
+<text x="984" y="543" class="t-mono" font-size="10" fill="#374151">  --rate-limit-rps &amp; --burst</text>
+<text x="984" y="560" class="t-mono" font-size="10" fill="#374151">Concurrent conn cap per IP:</text>
+<text x="984" y="577" class="t-mono" font-size="10" fill="#374151">  --max-conns-per-ip</text>
+<text x="984" y="594" class="t-mono" font-size="10" fill="#374151">Evicts idle (0 active) IPs first</text>
+<text x="984" y="611" class="t-mono" font-size="10" fill="#374151">Shared by TCP &amp; UDP engines</text>
+<text x="984" y="628" class="t-mono" font-size="10" fill="#374151">Tracks dropped_rate &amp; conn_cap</text>
+<text x="984" y="645" class="t-mono" font-size="10" fill="#374151">Zero locks across worker cores</text>
+<path d="M 352 218 L 388 218" fill="none" stroke="#15803d" stroke-width="2.1" marker-end="url(#arrGreen)" stroke-linecap="round"/>
+<path d="M 494 218 L 532 218" fill="none" stroke="#0071e3" stroke-width="2.1" marker-end="url(#arrBlue)" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,219 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <style>
+      .t-title { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif; font-weight: 700; fill: #1d1d1f; }
+      .t-sub   { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; font-weight: 400; fill: #6e6e73; }
+      .t-lbl   { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; font-weight: 600; fill: #1d1d1f; }
+      .t-mono  { font-family: "SF Mono", Menlo, Consolas, monospace; font-weight: 500; }
+      .t-pill  { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif; font-weight: 600; }
+    </style>
+    <filter id="cardShadow" x="-10%" y="-10%" width="125%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <linearGradient id="aluGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f1f3f7"/><stop offset="50%" stop-color="#dde1e8"/><stop offset="100%" stop-color="#c3c9d4"/>
+    </linearGradient>
+    <linearGradient id="rackGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5a6577"/><stop offset="100%" stop-color="#2e3748"/>
+    </linearGradient>
+    <linearGradient id="screenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1c2438"/><stop offset="100%" stop-color="#0f1422"/>
+    </linearGradient>
+    <linearGradient id="crimsonGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f87171"/><stop offset="55%" stop-color="#b83b28"/><stop offset="100%" stop-color="#7f1d1d"/>
+    </linearGradient>
+    <linearGradient id="amberGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fde68a"/><stop offset="55%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <linearGradient id="blueGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#bfdbfe"/><stop offset="55%" stop-color="#3b82f6"/><stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+    <linearGradient id="greenGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#bbf7d0"/><stop offset="55%" stop-color="#22c55e"/><stop offset="100%" stop-color="#15803d"/>
+    </linearGradient>
+    <linearGradient id="violetGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e9d5ff"/><stop offset="55%" stop-color="#8b5cf6"/><stop offset="100%" stop-color="#5b21b6"/>
+    </linearGradient>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#0071e3"/></marker>
+    <marker id="arrCrimson" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#b83b28"/></marker>
+    <marker id="arrAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#b45309"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#15803d"/></marker>
+    <marker id="arrViolet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#6d28d9"/></marker>
+    <marker id="arrSlate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#475569"/></marker>
+  </defs>
+<rect x="0" y="0" width="1280" height="720" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+<rect x="20" y="16" width="1240" height="64" rx="10" fill="#fbfbfd" stroke="#ebedf2" stroke-width="1"/>
+<rect x="20" y="16" width="5" height="64" rx="2.5" fill="#6d28d9"/>
+<text x="40" y="42" class="t-title" font-size="18.5">Hardened Control Plane, DNS Reconciliation &amp; BGP Anycast HA</text>
+<text x="40" y="64" class="t-sub" font-size="12">src/{control,config,vip}.rs &amp; src/lb/{dns,bgp}.rs &amp; src/sys/signal.rs • Zero-drop SIGTERM drain • ExaBGP VIP /32 withdrawal</text>
+<rect x="24" y="96" width="360" height="420" rx="14" fill="#faf7ff" stroke="#6d28d9" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="6,5"/>
+<text x="38" y="118" class="t-pill" font-size="10.5" fill="#6d28d9" letter-spacing="0.06em">HARDENED ADMIN INGRESS (SRC/CONTROL.RS)</text>
+<rect x="408" y="96" width="444" height="420" rx="14" fill="#f8fbff" stroke="#0071e3" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="6,5"/>
+<text x="422" y="118" class="t-pill" font-size="10.5" fill="#0071e3" letter-spacing="0.06em">CONTROL ENDPOINTS, DNS &amp; ATOMIC PERSISTENCE</text>
+<rect x="876" y="96" width="380" height="420" rx="14" fill="#f4fbf6" stroke="#15803d" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="6,5"/>
+<text x="890" y="118" class="t-pill" font-size="10.5" fill="#15803d" letter-spacing="0.06em">BGP ANYCAST ECMP &amp; GRACEFUL SIGTERM DRAIN</text>
+<rect x="24" y="534" width="1232" height="166" rx="14" fill="#fff5f5" stroke="#b83b28" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="6,5"/>
+<text x="38" y="556" class="t-pill" font-size="10.5" fill="#b83b28" letter-spacing="0.06em">ZERO-DROP MAINTENANCE &amp; SIGTERM DRAIN TIMELINE</text>
+<g transform="translate(130,134)" filter="url(#cardShadow)">
+<rect x="0" y="0" width="144" height="82" rx="10" fill="url(#screenGrad)" stroke="#334155" stroke-width="1.6"/>
+<rect x="0" y="0" width="144" height="20" rx="10" fill="#1e293b"/>
+<circle cx="13" cy="10" r="3.2" fill="#ef4444"/>
+<circle cx="24" cy="10" r="3.2" fill="#f59e0b"/>
+<circle cx="35" cy="10" r="3.2" fill="#22c55e"/>
+<text x="12" y="42" class="t-mono" font-size="10.2" fill="#34d399">Bearer &lt;token&gt;</text>
+<rect x="12" y="54" width="88" height="5" rx="2.5" fill="#475569"/>
+<rect x="12" y="65" width="60" height="5" rx="2.5" fill="#334155"/>
+</g>
+<text x="202" y="234" text-anchor="middle" class="t-lbl" font-size="12">Admin / Prometheus</text>
+<text x="202" y="250" text-anchor="middle" class="t-mono" font-size="9.8" fill="#6e6e73">curl / Prometheus scrape</text>
+<g filter="url(#cardShadow)"><rect x="44" y="272" width="320" height="224" rx="12" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.2"/><rect x="44" y="272" width="320" height="4" rx="2" fill="#6d28d9"/></g>
+<text x="58" y="296" class="t-lbl" font-size="12" fill="#6d28d9">Defense-in-Depth Admin Request Pipeline</text>
+<text x="58" y="316" class="t-mono" font-size="10" fill="#374151">1. --admin-allow CIDR check pre-read (403)</text>
+<text x="58" y="333" class="t-mono" font-size="10" fill="#374151">2. MAX_CONCURRENT_ADMIN = 16 cap (503)</text>
+<text x="58" y="350" class="t-mono" font-size="10" fill="#374151">3. MAX_REQ_BYTES = 64 KiB + 1s timeout (413)</text>
+<text x="58" y="367" class="t-mono" font-size="10" fill="#374151">4. constant_time_eq Bearer auth (401)</text>
+<text x="58" y="384" class="t-mono" font-size="10" fill="#374151">5. Strict RFC-8259 JSON MAX_DEPTH=16 (400)</text>
+<text x="58" y="401" class="t-mono" font-size="10" fill="#374151">6. SSRF Guard blocks 169.254/16 &amp; 0/8 (403)</text>
+<text x="58" y="418" class="t-mono" font-size="10" fill="#374151">7. panic::catch_unwind isolates dataplane</text>
+<text x="58" y="435" class="t-mono" font-size="10" fill="#374151">8. --audit-log emits JSON records to stderr</text>
+<g filter="url(#cardShadow)"><rect x="428" y="132" width="404" height="166" rx="12" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.2"/><rect x="428" y="132" width="404" height="4" rx="2" fill="#0071e3"/></g>
+<text x="442" y="156" class="t-lbl" font-size="12" fill="#0071e3">Zero-Dependency HTTP/JSON &amp; OpenMetrics API</text>
+<text x="442" y="176" class="t-mono" font-size="10" fill="#374151">POST   /targets         Register static IP or DNS pool</text>
+<text x="442" y="193" class="t-mono" font-size="10" fill="#374151">PUT    /targets/weight  Live canary weight shift (0..1000)</text>
+<text x="442" y="210" class="t-mono" font-size="10" fill="#374151">DELETE /targets         Graceful drain or immediate remove</text>
+<text x="442" y="227" class="t-mono" font-size="10" fill="#374151">POST   /dns/refresh     Force multi-A DNS reconciliation</text>
+<text x="442" y="244" class="t-mono" font-size="10" fill="#374151">GET    /targets /stats  Live share %, fast_path_pct, RSS</text>
+<text x="442" y="261" class="t-mono" font-size="10" fill="#374151">GET    /metrics         Prometheus text/plain v0.0.4</text>
+<text x="442" y="278" class="t-mono" font-size="10" fill="#374151">GET    /bgp /health     Route state + liveness (200 / 503)</text>
+<g filter="url(#cardShadow)"><rect x="428" y="316" width="250" height="180" rx="12" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.2"/><rect x="428" y="316" width="250" height="4" rx="2" fill="#0284c7"/></g>
+<text x="442" y="340" class="t-lbl" font-size="12" fill="#0284c7">DnsManager &amp; VipRegistry</text>
+<text x="442" y="360" class="t-mono" font-size="10" fill="#374151">Resolves multi-A IPv4 off-path</text>
+<text x="442" y="377" class="t-mono" font-size="10" fill="#374151">Auto-registers new IPs</text>
+<text x="442" y="394" class="t-mono" font-size="10" fill="#374151">Gracefully drains removed IPs</text>
+<text x="442" y="411" class="t-mono" font-size="10" fill="#374151">Keeps last-known-good on error</text>
+<text x="442" y="428" class="t-mono" font-size="10" fill="#374151">VipRegistry hosts isolated VIPs</text>
+<text x="442" y="445" class="t-mono" font-size="10" fill="#374151">  each w/ own pool, DNS, BGP</text>
+<g transform="translate(716,336)" filter="url(#cardShadow)">
+<path d="M 0 13 V 70 A 50 13 0 0 0 100 70 V 13 Z" fill="#fffbeb" stroke="#b45309" stroke-width="1.8"/>
+<ellipse cx="50" cy="13" rx="50" ry="13" fill="#ffffff" stroke="#b45309" stroke-width="1.8"/>
+<path d="M 0 32 A 50 12 0 0 0 100 32" fill="none" stroke="#b45309" stroke-opacity="0.45" stroke-width="1.3"/>
+<path d="M 0 51 A 50 12 0 0 0 100 51" fill="none" stroke="#b45309" stroke-opacity="0.45" stroke-width="1.3"/>
+</g>
+<text x="766" y="435" text-anchor="middle" class="t-lbl" font-size="12">--state-file</text>
+<text x="766" y="451" text-anchor="middle" class="t-mono" font-size="9.8" fill="#6e6e73">tmp+fsync+rename</text>
+<g filter="url(#cardShadow)"><rect x="896" y="132" width="340" height="184" rx="12" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.2"/><rect x="896" y="132" width="340" height="4" rx="2" fill="#15803d"/></g>
+<text x="910" y="156" class="t-lbl" font-size="12" fill="#15803d">BgpController (ExaBGP / BIRD / GoBGP)</text>
+<text x="910" y="176" class="t-mono" font-size="10" fill="#374151">Announced when:</text>
+<text x="910" y="193" class="t-mono" font-size="10" fill="#374151">  !draining &amp;&amp; healthy_targets &gt; 0</text>
+<text x="910" y="210" class="t-mono" font-size="10" fill="#374151">  -&gt; announce route &lt;vip&gt;/32 next-hop self</text>
+<text x="910" y="227" class="t-mono" font-size="10" fill="#374151">Withdrawn immediately on:</text>
+<text x="910" y="244" class="t-mono" font-size="10" fill="#374151">  node_draining (SIGTERM / POST /drain)</text>
+<text x="910" y="261" class="t-mono" font-size="10" fill="#374151">  all_targets_unhealthy / pool_panic_mode</text>
+<text x="910" y="278" class="t-mono" font-size="10" fill="#374151">  -&gt; withdraw route &lt;vip&gt;/32 next-hop self</text>
+<g transform="translate(918,348)" filter="url(#cardShadow)">
+<polygon points="10,-8 118,-8 110,0 0,0" fill="#64748b" stroke="#334155" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="110,0 118,-8 118,90 110,98" fill="#1e293b" stroke="#334155" stroke-width="1.2" stroke-linejoin="round"/>
+<rect x="0" y="0" width="110" height="98" rx="7" fill="url(#rackGrad)" stroke="#334155" stroke-width="1.5"/>
+<rect x="9" y="9" width="72" height="15" rx="3" fill="#111827" stroke="#64748b" stroke-width="1.2"/>
+<rect x="15" y="14" width="22" height="5" rx="1.5" fill="#334155"/>
+<circle cx="48" cy="16.5" r="1.2" fill="#475569"/>
+<circle cx="55" cy="16.5" r="1.2" fill="#475569"/>
+<circle cx="62" cy="16.5" r="1.2" fill="#475569"/>
+<circle cx="69" cy="16.5" r="1.2" fill="#475569"/>
+<circle cx="94" cy="16.5" r="3.4" fill="#22c55e"/>
+<circle cx="94" cy="16.5" r="5.8" fill="#22c55e" fill-opacity="0.22"/>
+<rect x="9" y="30" width="72" height="15" rx="3" fill="#111827" stroke="#64748b" stroke-width="1.2"/>
+<rect x="15" y="35" width="22" height="5" rx="1.5" fill="#334155"/>
+<circle cx="48" cy="37.5" r="1.2" fill="#475569"/>
+<circle cx="55" cy="37.5" r="1.2" fill="#475569"/>
+<circle cx="62" cy="37.5" r="1.2" fill="#475569"/>
+<circle cx="69" cy="37.5" r="1.2" fill="#475569"/>
+<circle cx="94" cy="37.5" r="3.4" fill="#22c55e"/>
+<circle cx="94" cy="37.5" r="5.8" fill="#22c55e" fill-opacity="0.22"/>
+<rect x="9" y="51" width="72" height="15" rx="3" fill="#111827" stroke="#64748b" stroke-width="1.2"/>
+<rect x="15" y="56" width="22" height="5" rx="1.5" fill="#334155"/>
+<circle cx="48" cy="58.5" r="1.2" fill="#475569"/>
+<circle cx="55" cy="58.5" r="1.2" fill="#475569"/>
+<circle cx="62" cy="58.5" r="1.2" fill="#475569"/>
+<circle cx="69" cy="58.5" r="1.2" fill="#475569"/>
+<circle cx="94" cy="58.5" r="3.4" fill="#22c55e"/>
+<circle cx="94" cy="58.5" r="5.8" fill="#22c55e" fill-opacity="0.22"/>
+<rect x="9" y="72" width="72" height="15" rx="3" fill="#111827" stroke="#64748b" stroke-width="1.2"/>
+<rect x="15" y="77" width="22" height="5" rx="1.5" fill="#334155"/>
+<circle cx="48" cy="79.5" r="1.2" fill="#475569"/>
+<circle cx="55" cy="79.5" r="1.2" fill="#475569"/>
+<circle cx="62" cy="79.5" r="1.2" fill="#475569"/>
+<circle cx="69" cy="79.5" r="1.2" fill="#475569"/>
+<circle cx="94" cy="79.5" r="3.4" fill="#22c55e"/>
+<circle cx="94" cy="79.5" r="5.8" fill="#22c55e" fill-opacity="0.22"/>
+</g>
+<text x="975" y="464" text-anchor="middle" class="t-lbl" font-size="12">Edge PoP A (Local)</text>
+<text x="975" y="480" text-anchor="middle" class="t-mono" font-size="9.8" fill="#6e6e73">BGP /32 Active</text>
+<g transform="translate(1106,348)" filter="url(#cardShadow)">
+<polygon points="10,-8 118,-8 110,0 0,0" fill="#64748b" stroke="#334155" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="110,0 118,-8 118,90 110,98" fill="#1e293b" stroke="#334155" stroke-width="1.2" stroke-linejoin="round"/>
+<rect x="0" y="0" width="110" height="98" rx="7" fill="url(#rackGrad)" stroke="#334155" stroke-width="1.5"/>
+<rect x="9" y="9" width="72" height="15" rx="3" fill="#111827" stroke="#64748b" stroke-width="1.2"/>
+<rect x="15" y="14" width="22" height="5" rx="1.5" fill="#334155"/>
+<circle cx="48" cy="16.5" r="1.2" fill="#475569"/>
+<circle cx="55" cy="16.5" r="1.2" fill="#475569"/>
+<circle cx="62" cy="16.5" r="1.2" fill="#475569"/>
+<circle cx="69" cy="16.5" r="1.2" fill="#475569"/>
+<circle cx="94" cy="16.5" r="3.4" fill="#22c55e"/>
+<circle cx="94" cy="16.5" r="5.8" fill="#22c55e" fill-opacity="0.22"/>
+<rect x="9" y="30" width="72" height="15" rx="3" fill="#111827" stroke="#64748b" stroke-width="1.2"/>
+<rect x="15" y="35" width="22" height="5" rx="1.5" fill="#334155"/>
+<circle cx="48" cy="37.5" r="1.2" fill="#475569"/>
+<circle cx="55" cy="37.5" r="1.2" fill="#475569"/>
+<circle cx="62" cy="37.5" r="1.2" fill="#475569"/>
+<circle cx="69" cy="37.5" r="1.2" fill="#475569"/>
+<circle cx="94" cy="37.5" r="3.4" fill="#22c55e"/>
+<circle cx="94" cy="37.5" r="5.8" fill="#22c55e" fill-opacity="0.22"/>
+<rect x="9" y="51" width="72" height="15" rx="3" fill="#111827" stroke="#64748b" stroke-width="1.2"/>
+<rect x="15" y="56" width="22" height="5" rx="1.5" fill="#334155"/>
+<circle cx="48" cy="58.5" r="1.2" fill="#475569"/>
+<circle cx="55" cy="58.5" r="1.2" fill="#475569"/>
+<circle cx="62" cy="58.5" r="1.2" fill="#475569"/>
+<circle cx="69" cy="58.5" r="1.2" fill="#475569"/>
+<circle cx="94" cy="58.5" r="3.4" fill="#22c55e"/>
+<circle cx="94" cy="58.5" r="5.8" fill="#22c55e" fill-opacity="0.22"/>
+<rect x="9" y="72" width="72" height="15" rx="3" fill="#111827" stroke="#64748b" stroke-width="1.2"/>
+<rect x="15" y="77" width="22" height="5" rx="1.5" fill="#334155"/>
+<circle cx="48" cy="79.5" r="1.2" fill="#475569"/>
+<circle cx="55" cy="79.5" r="1.2" fill="#475569"/>
+<circle cx="62" cy="79.5" r="1.2" fill="#475569"/>
+<circle cx="69" cy="79.5" r="1.2" fill="#475569"/>
+<circle cx="94" cy="79.5" r="3.4" fill="#22c55e"/>
+<circle cx="94" cy="79.5" r="5.8" fill="#22c55e" fill-opacity="0.22"/>
+</g>
+<text x="1163" y="464" text-anchor="middle" class="t-lbl" font-size="12">Edge PoP B (Peer)</text>
+<text x="1163" y="480" text-anchor="middle" class="t-mono" font-size="9.8" fill="#6e6e73">ECMP Failover</text>
+<g filter="url(#cardShadow)"><rect x="46" y="574" width="218" height="102" rx="12" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.2"/><rect x="46" y="574" width="218" height="4" rx="2" fill="#b83b28"/></g>
+<text x="60" y="598" class="t-lbl" font-size="12" fill="#b83b28">1. Signal / API</text>
+<text x="60" y="618" class="t-mono" font-size="10" fill="#374151">SIGTERM, SIGINT,</text>
+<text x="60" y="635" class="t-mono" font-size="10" fill="#374151">or POST /drain</text>
+<g filter="url(#cardShadow)"><rect x="288" y="574" width="218" height="102" rx="12" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.2"/><rect x="288" y="574" width="218" height="4" rx="2" fill="#b45309"/></g>
+<text x="302" y="598" class="t-lbl" font-size="12" fill="#b45309">2. BGP Withdraw</text>
+<text x="302" y="618" class="t-mono" font-size="10" fill="#374151">withdraw route /32</text>
+<text x="302" y="635" class="t-mono" font-size="10" fill="#374151">written to route file</text>
+<g filter="url(#cardShadow)"><rect x="530" y="574" width="218" height="102" rx="12" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.2"/><rect x="530" y="574" width="218" height="4" rx="2" fill="#6d28d9"/></g>
+<text x="544" y="598" class="t-lbl" font-size="12" fill="#6d28d9">3. Health 503</text>
+<text x="544" y="618" class="t-mono" font-size="10" fill="#374151">GET /health flips</text>
+<text x="544" y="635" class="t-mono" font-size="10" fill="#374151">503 Service Unavail</text>
+<g filter="url(#cardShadow)"><rect x="772" y="574" width="218" height="102" rx="12" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.2"/><rect x="772" y="574" width="218" height="4" rx="2" fill="#0071e3"/></g>
+<text x="786" y="598" class="t-lbl" font-size="12" fill="#0071e3">4. Stop Accept</text>
+<text x="786" y="618" class="t-mono" font-size="10" fill="#374151">accept_stop = true</text>
+<text x="786" y="635" class="t-mono" font-size="10" fill="#374151">0 new SYN accepted</text>
+<g filter="url(#cardShadow)"><rect x="1014" y="574" width="218" height="102" rx="12" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.2"/><rect x="1014" y="574" width="218" height="4" rx="2" fill="#15803d"/></g>
+<text x="1028" y="598" class="t-lbl" font-size="12" fill="#15803d">5. Drain In-Flight</text>
+<text x="1028" y="618" class="t-mono" font-size="10" fill="#374151">wait active == 0</text>
+<text x="1028" y="635" class="t-mono" font-size="10" fill="#374151">up to drain_timeout</text>
+<path d="M 266 625 L 286 625" fill="none" stroke="#475569" stroke-width="2.1" marker-end="url(#arrSlate)" stroke-linecap="round"/>
+<path d="M 508 625 L 528 625" fill="none" stroke="#475569" stroke-width="2.1" marker-end="url(#arrSlate)" stroke-linecap="round"/>
+<path d="M 750 625 L 770 625" fill="none" stroke="#475569" stroke-width="2.1" marker-end="url(#arrSlate)" stroke-linecap="round"/>
+<path d="M 992 625 L 1012 625" fill="none" stroke="#475569" stroke-width="2.1" marker-end="url(#arrSlate)" stroke-linecap="round"/>
+<path d="M 368 216 L 422 216" fill="none" stroke="#6d28d9" stroke-width="2.1" marker-end="url(#arrViolet)" stroke-linecap="round"/>
+<path d="M 836 216 L 890 216" fill="none" stroke="#15803d" stroke-width="2.1" marker-end="url(#arrGreen)" stroke-linecap="round"/>
+<path d="M 682 384 L 712 384" fill="none" stroke="#b45309" stroke-width="2.1" marker-start="url(#arrAmber)" marker-end="url(#arrAmber)" stroke-linecap="round"/>
+<path d="M 1034 398 L 1100 398" fill="none" stroke="#15803d" stroke-width="2.1" stroke-dasharray="6,4" marker-end="url(#arrGreen)" stroke-linecap="round"/>
+</svg>

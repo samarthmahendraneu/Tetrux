@@ -1,0 +1,303 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 760" width="1280" height="760">
+  <defs>
+    <style>
+      .t-title { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif; font-weight: 700; fill: #1d1d1f; }
+      .t-sub   { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; font-weight: 400; fill: #6e6e73; }
+      .t-lbl   { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; font-weight: 600; fill: #1d1d1f; }
+      .t-mono  { font-family: "SF Mono", Menlo, Consolas, monospace; font-weight: 500; }
+      .t-pill  { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif; font-weight: 600; }
+    </style>
+    <filter id="cardShadow" x="-10%" y="-10%" width="125%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <linearGradient id="aluGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f1f3f7"/><stop offset="50%" stop-color="#dde1e8"/><stop offset="100%" stop-color="#c3c9d4"/>
+    </linearGradient>
+    <linearGradient id="rackGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5a6577"/><stop offset="100%" stop-color="#2e3748"/>
+    </linearGradient>
+    <linearGradient id="screenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1c2438"/><stop offset="100%" stop-color="#0f1422"/>
+    </linearGradient>
+    <linearGradient id="crimsonGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f87171"/><stop offset="55%" stop-color="#b83b28"/><stop offset="100%" stop-color="#7f1d1d"/>
+    </linearGradient>
+    <linearGradient id="amberGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fde68a"/><stop offset="55%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <linearGradient id="blueGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#bfdbfe"/><stop offset="55%" stop-color="#3b82f6"/><stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+    <linearGradient id="greenGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#bbf7d0"/><stop offset="55%" stop-color="#22c55e"/><stop offset="100%" stop-color="#15803d"/>
+    </linearGradient>
+    <linearGradient id="violetGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e9d5ff"/><stop offset="55%" stop-color="#8b5cf6"/><stop offset="100%" stop-color="#5b21b6"/>
+    </linearGradient>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#0071e3"/></marker>
+    <marker id="arrCrimson" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#b83b28"/></marker>
+    <marker id="arrAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#b45309"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#15803d"/></marker>
+    <marker id="arrViolet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#6d28d9"/></marker>
+    <marker id="arrSlate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#475569"/></marker>
+  </defs>
+<rect x="0" y="0" width="1280" height="760" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+<rect x="20" y="16" width="1240" height="64" rx="10" fill="#fbfbfd" stroke="#ebedf2" stroke-width="1"/>
+<rect x="20" y="16" width="5" height="64" rx="2.5" fill="#b83b28"/>
+<text x="40" y="42" class="t-title" font-size="18.5">Tetrux — End-to-End L4 Load Balancer &amp; Kernel-Bypass Architecture</text>
+<text x="40" y="64" class="t-sub" font-size="12">Zero external crates • Raw libc/libSystem FFI • Thread-per-core TCP/UDP + AF_XDP UMEM • Lock-free RCU routing &amp; BGP Anycast</text>
+<rect x="24" y="96" width="224" height="434" rx="14" fill="#fff5f5" stroke="#b83b28" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="6,5"/>
+<text x="38" y="118" class="t-pill" font-size="10.5" fill="#b83b28" letter-spacing="0.06em">INGRESS &amp; NIC XDP EDGE</text>
+<rect x="282" y="96" width="680" height="434" rx="14" fill="#f8fbff" stroke="#0071e3" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="6,5"/>
+<text x="296" y="118" class="t-pill" font-size="10.5" fill="#0071e3" letter-spacing="0.06em">PLUGGABLE L4 DATAPLANE ENGINES (ZERO HEAP ALLOCS)</text>
+<rect x="996" y="96" width="260" height="434" rx="14" fill="#f4fbf6" stroke="#15803d" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="6,5"/>
+<text x="1010" y="118" class="t-pill" font-size="10.5" fill="#15803d" letter-spacing="0.06em">BACKEND POOL &amp; DSR EGRESS</text>
+<rect x="24" y="548" width="1232" height="192" rx="14" fill="#f8fafc" stroke="#475569" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="6,5"/>
+<text x="38" y="570" class="t-pill" font-size="10.5" fill="#475569" letter-spacing="0.06em">LOCK-FREE RCU CONTROL PLANE, HEALTH PROBING &amp; BGP ANYCAST</text>
+<g transform="translate(62,146)" filter="url(#cardShadow)">
+<rect x="12" y="0" width="122" height="76" rx="8" fill="url(#aluGrad)" stroke="#8e96a4" stroke-width="1.5"/>
+<rect x="18" y="6" width="110" height="63" rx="4" fill="url(#screenGrad)"/>
+<rect x="63" y="6" width="20" height="4" rx="2" fill="#0b0d14"/>
+<rect x="24" y="15" width="26" height="47" rx="3" fill="#ffffff" fill-opacity="0.12"/>
+<rect x="55" y="15" width="67" height="18" rx="3" fill="#0071e3" fill-opacity="0.40"/>
+<rect x="55" y="38" width="31" height="24" rx="3" fill="#ffffff" fill-opacity="0.10"/>
+<rect x="91" y="38" width="31" height="24" rx="3" fill="#ffffff" fill-opacity="0.10"/>
+<polygon points="10,77 136,77 148,96 -2,96" fill="url(#aluGrad)" stroke="#8e96a4" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="20,80 126,80 132,88 14,88" fill="#2d3340"/>
+<rect x="58" y="90" width="30" height="4" rx="1.5" fill="#aeb6c4"/>
+</g>
+<text x="135" y="260" text-anchor="middle" class="t-lbl" font-size="12">Client Flows &amp; ECMP</text>
+<text x="135" y="276" text-anchor="middle" class="t-mono" font-size="9.8" fill="#6e6e73">TCP/UDP • IPv4/IPv6/VLAN</text>
+<g transform="translate(68,336)" filter="url(#cardShadow)">
+<rect x="0" y="6" width="134" height="74" rx="8" fill="url(#rackGrad)" stroke="#1e293b" stroke-width="1.6"/>
+<rect x="-6" y="16" width="10" height="22" rx="2" fill="url(#aluGrad)" stroke="#64748b" stroke-width="1.2"/>
+<rect x="-6" y="44" width="10" height="22" rx="2" fill="url(#aluGrad)" stroke="#64748b" stroke-width="1.2"/>
+<rect x="14" y="18" width="48" height="48" rx="6" fill="#0f172a" stroke="#b83b28" stroke-width="1.8"/>
+<text x="38" y="46" text-anchor="middle" class="t-mono" font-size="10.5" font-weight="700" fill="#fca5a5">XDP</text>
+<rect x="70" y="20" width="52" height="17" rx="3" fill="#111827" stroke="#64748b" stroke-width="1"/>
+<rect x="70" y="44" width="52" height="17" rx="3" fill="#111827" stroke="#64748b" stroke-width="1"/>
+<circle cx="114" cy="28.5" r="3" fill="#22c55e"/>
+<circle cx="114" cy="52.5" r="3" fill="#ef4444"/>
+<rect x="18" y="80" width="11" height="10" rx="1.5" fill="#d97706"/>
+<rect x="35" y="80" width="11" height="10" rx="1.5" fill="#d97706"/>
+<rect x="52" y="80" width="11" height="10" rx="1.5" fill="#d97706"/>
+<rect x="69" y="80" width="11" height="10" rx="1.5" fill="#d97706"/>
+<rect x="86" y="80" width="11" height="10" rx="1.5" fill="#d97706"/>
+<rect x="103" y="80" width="11" height="10" rx="1.5" fill="#d97706"/>
+</g>
+<text x="135" y="444" text-anchor="middle" class="t-lbl" font-size="12">NIC XDP eBPF Gate</text>
+<text x="135" y="460" text-anchor="middle" class="t-mono" font-size="9.8" fill="#6e6e73">ebpf/tetrux_xdp.c</text>
+<rect x="46" y="480" width="182.0" height="22" rx="11" fill="#fee2e2" stroke="#b83b28" stroke-opacity="0.35" stroke-width="1"/>
+<text x="137.0" y="495.0" text-anchor="middle" class="t-pill" font-size="10.2" fill="#b83b28">XDP_DROP blocklist • XSKMAP</text>
+<g transform="translate(304,134)" filter="url(#cardShadow)">
+<rect x="17" y="0" width="6" height="11" rx="1.5" fill="#d97706"/>
+<rect x="17" y="87" width="6" height="11" rx="1.5" fill="#d97706"/>
+<rect x="0" y="17" width="11" height="6" rx="1.5" fill="#d97706"/>
+<rect x="87" y="17" width="11" height="6" rx="1.5" fill="#d97706"/>
+<rect x="35" y="0" width="6" height="11" rx="1.5" fill="#d97706"/>
+<rect x="35" y="87" width="6" height="11" rx="1.5" fill="#d97706"/>
+<rect x="0" y="35" width="11" height="6" rx="1.5" fill="#d97706"/>
+<rect x="87" y="35" width="11" height="6" rx="1.5" fill="#d97706"/>
+<rect x="53" y="0" width="6" height="11" rx="1.5" fill="#d97706"/>
+<rect x="53" y="87" width="6" height="11" rx="1.5" fill="#d97706"/>
+<rect x="0" y="53" width="11" height="6" rx="1.5" fill="#d97706"/>
+<rect x="87" y="53" width="11" height="6" rx="1.5" fill="#d97706"/>
+<rect x="71" y="0" width="6" height="11" rx="1.5" fill="#d97706"/>
+<rect x="71" y="87" width="6" height="11" rx="1.5" fill="#d97706"/>
+<rect x="0" y="71" width="11" height="6" rx="1.5" fill="#d97706"/>
+<rect x="87" y="71" width="11" height="6" rx="1.5" fill="#d97706"/>
+<rect x="9" y="9" width="80" height="80" rx="11" fill="url(#rackGrad)" stroke="#1e293b" stroke-width="1.8"/>
+<rect x="20" y="20" width="58" height="58" rx="7" fill="#0f172a" stroke="#b83b28" stroke-width="1.8"/>
+<text x="49" y="53" text-anchor="middle" class="t-mono" font-size="10.5" font-weight="700" fill="#e2e8f0">PMD</text>
+</g>
+<text x="353" y="249" text-anchor="middle" class="t-lbl" font-size="12">BypassWorker</text>
+<text x="353" y="265" text-anchor="middle" class="t-mono" font-size="9.8" fill="#6e6e73">engine/bypass.rs</text>
+<g filter="url(#cardShadow)"><rect x="426" y="134" width="514" height="112" rx="12" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.2"/><rect x="426" y="134" width="514" height="4" rx="2" fill="#b83b28"/></g>
+<text x="440" y="158" class="t-lbl" font-size="12" fill="#b83b28">1. Kernel-Bypass Zero-Copy UMEM Engine (0 Syscalls, 0 Copies)</text>
+<text x="440" y="178" class="t-mono" font-size="10" fill="#374151">UmemArena (2048B frames, 64B headroom) + 16B PacketDesc SPSC rings</text>
+<text x="440" y="195" class="t-mono" font-size="10" fill="#374151">64-pkt bursts, prfm pstl1keep lookahead=4, O(1) 64B ConntrackTable</text>
+<text x="440" y="212" class="t-mono" font-size="10" fill="#374151">Modes: DSR L2 (111 Mpps) | DSR IPIP (100.5 Mpps) | NAT | Full-NAT</text>
+<text x="440" y="229" class="t-mono" font-size="10" fill="#374151">Linux AF_XDP (XDP_ZEROCOPY) &amp; io_uring SQPOLL ABI (linux_bypass.rs)</text>
+<g transform="translate(304,274)" filter="url(#cardShadow)">
+<rect x="17" y="0" width="6" height="11" rx="1.5" fill="#d97706"/>
+<rect x="17" y="87" width="6" height="11" rx="1.5" fill="#d97706"/>
+<rect x="0" y="17" width="11" height="6" rx="1.5" fill="#d97706"/>
+<rect x="87" y="17" width="11" height="6" rx="1.5" fill="#d97706"/>
+<rect x="35" y="0" width="6" height="11" rx="1.5" fill="#d97706"/>
+<rect x="35" y="87" width="6" height="11" rx="1.5" fill="#d97706"/>
+<rect x="0" y="35" width="11" height="6" rx="1.5" fill="#d97706"/>
+<rect x="87" y="35" width="11" height="6" rx="1.5" fill="#d97706"/>
+<rect x="53" y="0" width="6" height="11" rx="1.5" fill="#d97706"/>
+<rect x="53" y="87" width="6" height="11" rx="1.5" fill="#d97706"/>
+<rect x="0" y="53" width="11" height="6" rx="1.5" fill="#d97706"/>
+<rect x="87" y="53" width="11" height="6" rx="1.5" fill="#d97706"/>
+<rect x="71" y="0" width="6" height="11" rx="1.5" fill="#d97706"/>
+<rect x="71" y="87" width="6" height="11" rx="1.5" fill="#d97706"/>
+<rect x="0" y="71" width="11" height="6" rx="1.5" fill="#d97706"/>
+<rect x="87" y="71" width="11" height="6" rx="1.5" fill="#d97706"/>
+<rect x="9" y="9" width="80" height="80" rx="11" fill="url(#rackGrad)" stroke="#1e293b" stroke-width="1.8"/>
+<rect x="20" y="20" width="58" height="58" rx="7" fill="#0f172a" stroke="#0071e3" stroke-width="1.8"/>
+<text x="49" y="53" text-anchor="middle" class="t-mono" font-size="10.5" font-weight="700" fill="#e2e8f0">TCP</text>
+</g>
+<text x="353" y="389" text-anchor="middle" class="t-lbl" font-size="12">TcpWorker</text>
+<text x="353" y="405" text-anchor="middle" class="t-mono" font-size="9.8" fill="#6e6e73">engine/tcp.rs</text>
+<g filter="url(#cardShadow)"><rect x="426" y="274" width="514" height="112" rx="12" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.2"/><rect x="426" y="274" width="514" height="4" rx="2" fill="#0071e3"/></g>
+<text x="440" y="298" class="t-lbl" font-size="12" fill="#0071e3">2. Thread-Per-Core TCP Engine (36.29 Gbps • 4.75 MiB @ 1k Conns)</text>
+<text x="440" y="318" class="t-mono" font-size="10" fill="#374151">ShardedAcceptor SPSC (80.7% wakeups suppressed) or SO_REUSEPORT</text>
+<text x="440" y="335" class="t-mono" font-size="10" fill="#374151">Single-syscall kevent changelist / epoll + adaptive spin (2..16us)</text>
+<text x="440" y="352" class="t-mono" font-size="10" fill="#374151">Mouse-First scheduler (&lt;8 KiB EWMA) + fair work_budget_bytes cap</text>
+<text x="440" y="369" class="t-mono" font-size="10" fill="#374151">Bufferless 64 KiB scratch fast path + lazy BufferPool + PROXY v2</text>
+<g transform="translate(300,424)" filter="url(#cardShadow)">
+<rect x="0" y="0" width="148" height="50" rx="11" fill="#ffffff" stroke="#6d28d9" stroke-width="1.8"/>
+<rect x="10" y="9" width="27" height="32" rx="6" fill="url(#violetGrad)" stroke="#6d28d9" stroke-width="1"/>
+<text x="23.5" y="29" text-anchor="middle" class="t-mono" font-size="9.2" fill="#ffffff">P0</text>
+<rect x="43" y="9" width="27" height="32" rx="6" fill="url(#violetGrad)" stroke="#6d28d9" stroke-width="1"/>
+<text x="56.5" y="29" text-anchor="middle" class="t-mono" font-size="9.2" fill="#ffffff">P1</text>
+<rect x="76" y="9" width="27" height="32" rx="6" fill="url(#violetGrad)" stroke="#6d28d9" stroke-width="1"/>
+<text x="89.5" y="29" text-anchor="middle" class="t-mono" font-size="9.2" fill="#ffffff">...</text>
+<rect x="109" y="9" width="27" height="32" rx="6" fill="url(#violetGrad)" stroke="#6d28d9" stroke-width="1"/>
+<text x="122.5" y="29" text-anchor="middle" class="t-mono" font-size="9.2" fill="#ffffff">P63</text>
+</g>
+<text x="374" y="492" text-anchor="middle" class="t-lbl" font-size="12">UDP Batch Arena</text>
+<text x="374" y="508" text-anchor="middle" class="t-mono" font-size="9.8" fill="#6e6e73">engine/udp.rs</text>
+<g filter="url(#cardShadow)"><rect x="470" y="412" width="470" height="100" rx="12" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.2"/><rect x="470" y="412" width="470" height="4" rx="2" fill="#6d28d9"/></g>
+<text x="484" y="436" class="t-lbl" font-size="12" fill="#6d28d9">3. Syscall-Batched UDP Engine (281k PPS • -96.1% Syscalls)</text>
+<text x="484" y="456" class="t-mono" font-size="10" fill="#374151">Darwin recvmsg_x/sendmsg_x &amp; Linux recvmmsg/sendmmsg (64/call)</text>
+<text x="484" y="473" class="t-mono" font-size="10" fill="#374151">Flat 2048B packet arena, connected backend FDs, 32.96 pkts/sc</text>
+<text x="484" y="490" class="t-mono" font-size="10" fill="#374151">O(1) UdpSession hash table + idle reaper + PerIpLimiter guard</text>
+<g transform="translate(1066,152)" filter="url(#cardShadow)">
+<polygon points="10,-8 118,-8 110,0 0,0" fill="#64748b" stroke="#334155" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="110,0 118,-8 118,90 110,98" fill="#1e293b" stroke="#334155" stroke-width="1.2" stroke-linejoin="round"/>
+<rect x="0" y="0" width="110" height="98" rx="7" fill="url(#rackGrad)" stroke="#334155" stroke-width="1.5"/>
+<rect x="9" y="9" width="72" height="15" rx="3" fill="#111827" stroke="#64748b" stroke-width="1.2"/>
+<rect x="15" y="14" width="22" height="5" rx="1.5" fill="#334155"/>
+<circle cx="48" cy="16.5" r="1.2" fill="#475569"/>
+<circle cx="55" cy="16.5" r="1.2" fill="#475569"/>
+<circle cx="62" cy="16.5" r="1.2" fill="#475569"/>
+<circle cx="69" cy="16.5" r="1.2" fill="#475569"/>
+<circle cx="94" cy="16.5" r="3.4" fill="#22c55e"/>
+<circle cx="94" cy="16.5" r="5.8" fill="#22c55e" fill-opacity="0.22"/>
+<rect x="9" y="30" width="72" height="15" rx="3" fill="#111827" stroke="#64748b" stroke-width="1.2"/>
+<rect x="15" y="35" width="22" height="5" rx="1.5" fill="#334155"/>
+<circle cx="48" cy="37.5" r="1.2" fill="#475569"/>
+<circle cx="55" cy="37.5" r="1.2" fill="#475569"/>
+<circle cx="62" cy="37.5" r="1.2" fill="#475569"/>
+<circle cx="69" cy="37.5" r="1.2" fill="#475569"/>
+<circle cx="94" cy="37.5" r="3.4" fill="#22c55e"/>
+<circle cx="94" cy="37.5" r="5.8" fill="#22c55e" fill-opacity="0.22"/>
+<rect x="9" y="51" width="72" height="15" rx="3" fill="#111827" stroke="#64748b" stroke-width="1.2"/>
+<rect x="15" y="56" width="22" height="5" rx="1.5" fill="#334155"/>
+<circle cx="48" cy="58.5" r="1.2" fill="#475569"/>
+<circle cx="55" cy="58.5" r="1.2" fill="#475569"/>
+<circle cx="62" cy="58.5" r="1.2" fill="#475569"/>
+<circle cx="69" cy="58.5" r="1.2" fill="#475569"/>
+<circle cx="94" cy="58.5" r="3.4" fill="#22c55e"/>
+<circle cx="94" cy="58.5" r="5.8" fill="#22c55e" fill-opacity="0.22"/>
+<rect x="9" y="72" width="72" height="15" rx="3" fill="#111827" stroke="#64748b" stroke-width="1.2"/>
+<rect x="15" y="77" width="22" height="5" rx="1.5" fill="#334155"/>
+<circle cx="48" cy="79.5" r="1.2" fill="#475569"/>
+<circle cx="55" cy="79.5" r="1.2" fill="#475569"/>
+<circle cx="62" cy="79.5" r="1.2" fill="#475569"/>
+<circle cx="69" cy="79.5" r="1.2" fill="#475569"/>
+<circle cx="94" cy="79.5" r="3.4" fill="#22c55e"/>
+<circle cx="94" cy="79.5" r="5.8" fill="#22c55e" fill-opacity="0.22"/>
+</g>
+<text x="1123" y="268" text-anchor="middle" class="t-lbl" font-size="12">Active Backend Pool</text>
+<text x="1123" y="284" text-anchor="middle" class="t-mono" font-size="9.8" fill="#6e6e73">slots 0..511 • EWMA</text>
+<g transform="translate(1066,336)" filter="url(#cardShadow)">
+<polygon points="10,-8 118,-8 110,0 0,0" fill="#64748b" stroke="#334155" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="110,0 118,-8 118,90 110,98" fill="#1e293b" stroke="#334155" stroke-width="1.2" stroke-linejoin="round"/>
+<rect x="0" y="0" width="110" height="98" rx="7" fill="url(#rackGrad)" stroke="#334155" stroke-width="1.5"/>
+<rect x="9" y="9" width="72" height="15" rx="3" fill="#111827" stroke="#64748b" stroke-width="1.2"/>
+<rect x="15" y="14" width="22" height="5" rx="1.5" fill="#334155"/>
+<circle cx="48" cy="16.5" r="1.2" fill="#475569"/>
+<circle cx="55" cy="16.5" r="1.2" fill="#475569"/>
+<circle cx="62" cy="16.5" r="1.2" fill="#475569"/>
+<circle cx="69" cy="16.5" r="1.2" fill="#475569"/>
+<circle cx="94" cy="16.5" r="3.4" fill="#22c55e"/>
+<circle cx="94" cy="16.5" r="5.8" fill="#22c55e" fill-opacity="0.22"/>
+<rect x="9" y="30" width="72" height="15" rx="3" fill="#111827" stroke="#64748b" stroke-width="1.2"/>
+<rect x="15" y="35" width="22" height="5" rx="1.5" fill="#334155"/>
+<circle cx="48" cy="37.5" r="1.2" fill="#475569"/>
+<circle cx="55" cy="37.5" r="1.2" fill="#475569"/>
+<circle cx="62" cy="37.5" r="1.2" fill="#475569"/>
+<circle cx="69" cy="37.5" r="1.2" fill="#475569"/>
+<circle cx="94" cy="37.5" r="3.4" fill="#22c55e"/>
+<circle cx="94" cy="37.5" r="5.8" fill="#22c55e" fill-opacity="0.22"/>
+<rect x="9" y="51" width="72" height="15" rx="3" fill="#450a0a" stroke="#ef4444" stroke-width="1.2"/>
+<rect x="15" y="56" width="22" height="5" rx="1.5" fill="#334155"/>
+<circle cx="48" cy="58.5" r="1.2" fill="#475569"/>
+<circle cx="55" cy="58.5" r="1.2" fill="#475569"/>
+<circle cx="62" cy="58.5" r="1.2" fill="#475569"/>
+<circle cx="69" cy="58.5" r="1.2" fill="#475569"/>
+<circle cx="94" cy="58.5" r="3.4" fill="#f59e0b"/>
+<circle cx="94" cy="58.5" r="5.8" fill="#f59e0b" fill-opacity="0.22"/>
+<rect x="9" y="72" width="72" height="15" rx="3" fill="#111827" stroke="#64748b" stroke-width="1.2"/>
+<rect x="15" y="77" width="22" height="5" rx="1.5" fill="#334155"/>
+<circle cx="48" cy="79.5" r="1.2" fill="#475569"/>
+<circle cx="55" cy="79.5" r="1.2" fill="#475569"/>
+<circle cx="62" cy="79.5" r="1.2" fill="#475569"/>
+<circle cx="69" cy="79.5" r="1.2" fill="#475569"/>
+<circle cx="94" cy="79.5" r="3.4" fill="#22c55e"/>
+<circle cx="94" cy="79.5" r="5.8" fill="#22c55e" fill-opacity="0.22"/>
+</g>
+<text x="1123" y="452" text-anchor="middle" class="t-lbl" font-size="12">Canary / Draining</text>
+<text x="1123" y="468" text-anchor="middle" class="t-mono" font-size="9.8" fill="#6e6e73">w=0..1000 • 0 drops</text>
+<rect x="1024" y="484" width="200.0" height="22" rx="11" fill="#dcfce7" stroke="#15803d" stroke-opacity="0.35" stroke-width="1"/>
+<text x="1124.0" y="499.0" text-anchor="middle" class="t-pill" font-size="10.2" fill="#15803d">DSR return bypasses NLB</text>
+<g transform="translate(48,594)" filter="url(#cardShadow)">
+<rect x="0" y="0" width="144" height="82" rx="10" fill="url(#screenGrad)" stroke="#334155" stroke-width="1.6"/>
+<rect x="0" y="0" width="144" height="20" rx="10" fill="#1e293b"/>
+<circle cx="13" cy="10" r="3.2" fill="#ef4444"/>
+<circle cx="24" cy="10" r="3.2" fill="#f59e0b"/>
+<circle cx="35" cy="10" r="3.2" fill="#22c55e"/>
+<text x="12" y="42" class="t-mono" font-size="10.2" fill="#34d399">PUT /targets/weight</text>
+<rect x="12" y="54" width="88" height="5" rx="2.5" fill="#475569"/>
+<rect x="12" y="65" width="60" height="5" rx="2.5" fill="#334155"/>
+</g>
+<text x="120" y="694" text-anchor="middle" class="t-lbl" font-size="12">Hardened Admin API</text>
+<text x="120" y="710" text-anchor="middle" class="t-mono" font-size="9.8" fill="#6e6e73">control.rs • /metrics</text>
+<g filter="url(#cardShadow)"><rect x="228" y="588" width="326" height="132" rx="12" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.2"/><rect x="228" y="588" width="326" height="4" rx="2" fill="#15803d"/></g>
+<text x="242" y="612" class="t-lbl" font-size="12" fill="#15803d">RCU BackendPool &amp; DNS Discovery</text>
+<text x="242" y="632" class="t-mono" font-size="10" fill="#374151">Immutable RoutingSnapshot + generation bump</text>
+<text x="242" y="649" class="t-mono" font-size="10" fill="#374151">Maglev M=65537 (fast_mod_65537, 131 KiB L2)</text>
+<text x="242" y="666" class="t-mono" font-size="10" fill="#374151">Weighted P2C (Vose Alias) + Smooth WRR</text>
+<text x="242" y="683" class="t-mono" font-size="10" fill="#374151">DnsManager multi-A sync + last-known-good</text>
+<text x="242" y="700" class="t-mono" font-size="10" fill="#374151">VipRegistry multi-VIP service multiplexer</text>
+<g filter="url(#cardShadow)"><rect x="584" y="588" width="322" height="132" rx="12" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.2"/><rect x="584" y="588" width="322" height="4" rx="2" fill="#b45309"/></g>
+<text x="598" y="612" class="t-lbl" font-size="12" fill="#b45309">Parallel Health, Rate Limit &amp; BGP</text>
+<text x="598" y="632" class="t-mono" font-size="10" fill="#374151">Non-blocking kqueue/epoll TCP &amp; HTTP 2xx</text>
+<text x="598" y="649" class="t-mono" font-size="10" fill="#374151">Hysteresis (rise=2, fall=3) + +-10% jitter</text>
+<text x="598" y="666" class="t-mono" font-size="10" fill="#374151">Panic mode fail-open (&gt;50% ejected)</text>
+<text x="598" y="683" class="t-mono" font-size="10" fill="#374151">PerIpLimiter token bucket + conn cap</text>
+<text x="598" y="700" class="t-mono" font-size="10" fill="#374151">BgpController ExaBGP VIP /32 announce/withdraw</text>
+<g transform="translate(940,594)" filter="url(#cardShadow)">
+<path d="M 0 13 V 70 A 50 13 0 0 0 100 70 V 13 Z" fill="#fffbeb" stroke="#b45309" stroke-width="1.8"/>
+<ellipse cx="50" cy="13" rx="50" ry="13" fill="#ffffff" stroke="#b45309" stroke-width="1.8"/>
+<path d="M 0 32 A 50 12 0 0 0 100 32" fill="none" stroke="#b45309" stroke-opacity="0.45" stroke-width="1.3"/>
+<path d="M 0 51 A 50 12 0 0 0 100 51" fill="none" stroke="#b45309" stroke-opacity="0.45" stroke-width="1.3"/>
+</g>
+<text x="990" y="693" text-anchor="middle" class="t-lbl" font-size="12">State &amp; Audit</text>
+<text x="990" y="709" text-anchor="middle" class="t-mono" font-size="9.8" fill="#6e6e73">config.rs • SIGHUP</text>
+<g filter="url(#cardShadow)"><rect x="1072" y="588" width="166" height="132" rx="12" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.2"/><rect x="1072" y="588" width="166" height="4" rx="2" fill="#475569"/></g>
+<text x="1086" y="612" class="t-lbl" font-size="12" fill="#475569">Zero-Syscall Clock</text>
+<text x="1086" y="632" class="t-mono" font-size="10" fill="#374151">ARM64 cntvct_el0</text>
+<text x="1086" y="649" class="t-mono" font-size="10" fill="#374151">~2 ns userspace</text>
+<text x="1086" y="666" class="t-mono" font-size="10" fill="#374151">128B CachePadded</text>
+<text x="1086" y="683" class="t-mono" font-size="10" fill="#374151">P-core QoS / affin</text>
+<text x="1086" y="700" class="t-mono" font-size="10" fill="#374151">HDR 4 KiB hist</text>
+<path d="M 135 280 L 135 330" fill="none" stroke="#b83b28" stroke-width="2.1" marker-end="url(#arrCrimson)" stroke-linecap="round"/>
+<path d="M 206 364 C 248 364, 248 184, 298 184" fill="none" stroke="#b83b28" stroke-width="2.1" marker-end="url(#arrCrimson)" stroke-linecap="round"/>
+<path d="M 206 376 C 248 376, 248 322, 298 322" fill="none" stroke="#0071e3" stroke-width="2.1" marker-end="url(#arrBlue)" stroke-linecap="round"/>
+<path d="M 206 390 C 248 390, 248 448, 294 448" fill="none" stroke="#6d28d9" stroke-width="2.1" marker-end="url(#arrViolet)" stroke-linecap="round"/>
+<path d="M 944 190 L 1060 190" fill="none" stroke="#b83b28" stroke-width="2.1" marker-end="url(#arrCrimson)" stroke-linecap="round"/>
+<path d="M 944 330 L 1060 226" fill="none" stroke="#0071e3" stroke-width="2.1" marker-end="url(#arrBlue)" stroke-linecap="round"/>
+<path d="M 944 456 L 1060 390" fill="none" stroke="#6d28d9" stroke-width="2.1" marker-end="url(#arrViolet)" stroke-linecap="round"/>
+<path d="M 196 636 L 224 636" fill="none" stroke="#15803d" stroke-width="2.1" marker-end="url(#arrGreen)" stroke-linecap="round"/>
+<path d="M 558 636 L 580 636" fill="none" stroke="#b45309" stroke-width="2.1" marker-start="url(#arrAmber)" marker-end="url(#arrAmber)" stroke-linecap="round"/>
+<path d="M 910 636 L 936 636" fill="none" stroke="#b45309" stroke-width="2.1" marker-end="url(#arrAmber)" stroke-linecap="round"/>
+<path d="M 492 584 L 492 534" fill="none" stroke="#15803d" stroke-width="2.1" stroke-dasharray="6,4" marker-end="url(#arrGreen)" stroke-linecap="round"/>
+<rect x="437.8" y="541.0" width="108.4" height="21" rx="10.5" fill="#ffffff" stroke="#15803d" stroke-opacity="0.38" stroke-width="1.1"/>
+<text x="492.0" y="555.2" text-anchor="middle" class="t-mono" font-size="9.8" fill="#15803d">RCU gen bump</text>
+<path d="M 745 584 L 745 540 L 1122 540 L 1122 518" fill="none" stroke="#b45309" stroke-width="2.1" stroke-dasharray="6,4" marker-end="url(#arrAmber)" stroke-linecap="round"/>
+</svg>

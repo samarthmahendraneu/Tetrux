@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 740" width="1280" height="740">
+  <defs>
+    <style>
+      .t-title { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif; font-weight: 700; fill: #1d1d1f; }
+      .t-sub   { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; font-weight: 400; fill: #6e6e73; }
+      .t-lbl   { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; font-weight: 600; fill: #1d1d1f; }
+      .t-mono  { font-family: "SF Mono", Menlo, Consolas, monospace; font-weight: 500; }
+      .t-pill  { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif; font-weight: 600; }
+    </style>
+    <filter id="cardShadow" x="-10%" y="-10%" width="125%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <linearGradient id="aluGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f1f3f7"/><stop offset="50%" stop-color="#dde1e8"/><stop offset="100%" stop-color="#c3c9d4"/>
+    </linearGradient>
+    <linearGradient id="rackGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5a6577"/><stop offset="100%" stop-color="#2e3748"/>
+    </linearGradient>
+    <linearGradient id="screenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1c2438"/><stop offset="100%" stop-color="#0f1422"/>
+    </linearGradient>
+    <linearGradient id="crimsonGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f87171"/><stop offset="55%" stop-color="#b83b28"/><stop offset="100%" stop-color="#7f1d1d"/>
+    </linearGradient>
+    <linearGradient id="amberGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fde68a"/><stop offset="55%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <linearGradient id="blueGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#bfdbfe"/><stop offset="55%" stop-color="#3b82f6"/><stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+    <linearGradient id="greenGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#bbf7d0"/><stop offset="55%" stop-color="#22c55e"/><stop offset="100%" stop-color="#15803d"/>
+    </linearGradient>
+    <linearGradient id="violetGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e9d5ff"/><stop offset="55%" stop-color="#8b5cf6"/><stop offset="100%" stop-color="#5b21b6"/>
+    </linearGradient>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#0071e3"/></marker>
+    <marker id="arrCrimson" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#b83b28"/></marker>
+    <marker id="arrAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#b45309"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#15803d"/></marker>
+    <marker id="arrViolet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#6d28d9"/></marker>
+    <marker id="arrSlate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#475569"/></marker>
+  </defs>
+<rect x="0" y="0" width="1280" height="740" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+<rect x="20" y="16" width="1240" height="64" rx="10" fill="#fbfbfd" stroke="#ebedf2" stroke-width="1"/>
+<rect x="20" y="16" width="5" height="64" rx="2.5" fill="#b83b28"/>
+<text x="40" y="42" class="t-title" font-size="18.5">Measured Performance &amp; Memory Footprint (Apple M3 Pro, 4-Worker Processes)</text>
+<text x="40" y="64" class="t-sub" font-size="12">Suite 1 Kernel-Bypass (0 allocs/syscalls) + Suite 9 Live Head-to-Head vs HAProxy 3.4, NGINX 1.31 &amp; Envoy 1.38</text>
+<g filter="url(#cardShadow)"><rect x="24" y="98" width="604" height="294" rx="14" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.3"/><rect x="24" y="98" width="604" height="4" rx="2" fill="#0071e3"/></g>
+<text x="40" y="126" class="t-lbl" font-size="13.5" fill="#0071e3">1. L4 TCP Bulk Throughput (8 x 64 KiB Streams, 4 Workers)</text>
+<text x="40" y="144" class="t-sub" font-size="10.5">Higher is better • Isolated OS processes against identical kqueue Rust backends</text>
+<text x="40" y="180" class="t-lbl" font-size="11" fill="#1d1d1f">Tetrux (busy-poll)</text>
+<rect x="174" y="164" width="272" height="24" rx="6" fill="#f1f5f9"/>
+<rect x="174" y="164" width="246.8" height="24" rx="6" fill="#0071e3"/>
+<text x="456" y="180" class="t-mono" font-size="10.2" fill="#0071e3">36.29 Gbps +21-29%</text>
+<text x="40" y="224" class="t-lbl" font-size="11" fill="#1d1d1f">Tetrux (interrupt)</text>
+<rect x="174" y="208" width="272" height="24" rx="6" fill="#f1f5f9"/>
+<rect x="174" y="208" width="245.1" height="24" rx="6" fill="#0284c7"/>
+<text x="456" y="224" class="t-mono" font-size="10.2" fill="#0284c7">36.05 Gbps 112k RPS</text>
+<text x="40" y="268" class="t-lbl" font-size="11" fill="#1d1d1f">Envoy 1.38</text>
+<rect x="174" y="252" width="272" height="24" rx="6" fill="#f1f5f9"/>
+<rect x="174" y="252" width="204.0" height="24" rx="6" fill="#6d28d9"/>
+<text x="456" y="268" class="t-mono" font-size="10.2" fill="#6d28d9">30.00 Gbps 103 MB bin</text>
+<text x="40" y="312" class="t-lbl" font-size="11" fill="#1d1d1f">HAProxy 3.4</text>
+<rect x="174" y="296" width="272" height="24" rx="6" fill="#f1f5f9"/>
+<rect x="174" y="296" width="192.6" height="24" rx="6" fill="#b45309"/>
+<text x="456" y="312" class="t-mono" font-size="10.2" fill="#b45309">28.32 Gbps 4.4 MB bin</text>
+<text x="40" y="356" class="t-lbl" font-size="11" fill="#1d1d1f">NGINX 1.31</text>
+<rect x="174" y="340" width="272" height="24" rx="6" fill="#f1f5f9"/>
+<rect x="174" y="340" width="191.6" height="24" rx="6" fill="#475569"/>
+<text x="456" y="356" class="t-mono" font-size="10.2" fill="#475569">28.17 Gbps 1.4 MB bin</text>
+<g filter="url(#cardShadow)"><rect x="652" y="98" width="604" height="294" rx="14" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.3"/><rect x="652" y="98" width="604" height="4" rx="2" fill="#15803d"/></g>
+<text x="668" y="126" class="t-lbl" font-size="13.5" fill="#15803d">2. Process-Tree RSS @ 1,000 Live TCP Connections</text>
+<text x="668" y="144" class="t-sub" font-size="10.5">Lower is better • Bufferless fast path + lazy BufferPool lease (0.05 KB/conn delta)</text>
+<text x="668" y="180" class="t-lbl" font-size="11" fill="#1d1d1f">Tetrux (0.73 MB)</text>
+<rect x="802" y="164" width="272" height="24" rx="6" fill="#f1f5f9"/>
+<rect x="802" y="164" width="20.2" height="24" rx="6" fill="#15803d"/>
+<text x="1084" y="180" class="t-mono" font-size="10.2" fill="#15803d">4.75 MiB 5.4-12.4x less</text>
+<text x="668" y="224" class="t-lbl" font-size="11" fill="#1d1d1f">HAProxy 3.4</text>
+<rect x="802" y="208" width="272" height="24" rx="6" fill="#f1f5f9"/>
+<rect x="802" y="208" width="109.7" height="24" rx="6" fill="#b45309"/>
+<text x="1084" y="224" class="t-mono" font-size="10.2" fill="#b45309">25.81 MiB 4.3 KB/c</text>
+<text x="668" y="268" class="t-lbl" font-size="11" fill="#1d1d1f">NGINX 1.31</text>
+<rect x="802" y="252" width="272" height="24" rx="6" fill="#f1f5f9"/>
+<rect x="802" y="252" width="226.8" height="24" rx="6" fill="#475569"/>
+<text x="1084" y="268" class="t-mono" font-size="10.2" fill="#475569">53.36 MiB 35.0 KB/c</text>
+<text x="668" y="312" class="t-lbl" font-size="11" fill="#1d1d1f">Envoy 1.38</text>
+<rect x="802" y="296" width="272" height="24" rx="6" fill="#f1f5f9"/>
+<rect x="802" y="296" width="250.9" height="24" rx="6" fill="#6d28d9"/>
+<text x="1084" y="312" class="t-mono" font-size="10.2" fill="#6d28d9">59.03 MiB 16.3 KB/c</text>
+<g filter="url(#cardShadow)"><rect x="24" y="412" width="604" height="304" rx="14" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.3"/><rect x="24" y="412" width="604" height="4" rx="2" fill="#6d28d9"/></g>
+<text x="40" y="440" class="t-lbl" font-size="13.5" fill="#6d28d9">3. L4 UDP Throughput &amp; Tail Latency (4 Clients x 32-Pkt Burst)</text>
+<text x="40" y="458" class="t-sub" font-size="10.5">Darwin recvmsg_x/sendmsg_x (32.96 pkts/sc, -96.1% syscalls) • HAProxy is TCP-only</text>
+<text x="40" y="494" class="t-lbl" font-size="11" fill="#1d1d1f">Tetrux (batched)</text>
+<rect x="174" y="478" width="272" height="24" rx="6" fill="#f1f5f9"/>
+<rect x="174" y="478" width="246.6" height="24" rx="6" fill="#6d28d9"/>
+<text x="456" y="494" class="t-mono" font-size="10.2" fill="#6d28d9">281.1k PPS p99 1.41ms</text>
+<text x="40" y="538" class="t-lbl" font-size="11" fill="#1d1d1f">Tetrux (unbatch)</text>
+<rect x="174" y="522" width="272" height="24" rx="6" fill="#f1f5f9"/>
+<rect x="174" y="522" width="198.7" height="24" rx="6" fill="#0071e3"/>
+<text x="456" y="538" class="t-mono" font-size="10.2" fill="#0071e3">226.5k PPS p99 1.54ms</text>
+<text x="40" y="582" class="t-lbl" font-size="11" fill="#1d1d1f">NGINX 1.31 UDP</text>
+<rect x="174" y="566" width="272" height="24" rx="6" fill="#f1f5f9"/>
+<rect x="174" y="566" width="154.9" height="24" rx="6" fill="#475569"/>
+<text x="456" y="582" class="t-mono" font-size="10.2" fill="#475569">176.5k PPS p99 2.69ms</text>
+<text x="40" y="626" class="t-lbl" font-size="11" fill="#1d1d1f">Envoy 1.38 UDP</text>
+<rect x="174" y="610" width="272" height="24" rx="6" fill="#f1f5f9"/>
+<rect x="174" y="610" width="144.8" height="24" rx="6" fill="#b45309"/>
+<text x="456" y="626" class="t-mono" font-size="10.2" fill="#b45309">165.0k PPS p99 3.74ms</text>
+<g filter="url(#cardShadow)"><rect x="652" y="412" width="604" height="304" rx="14" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.3"/><rect x="652" y="412" width="604" height="4" rx="2" fill="#b83b28"/></g>
+<text x="668" y="440" class="t-lbl" font-size="13.5" fill="#b83b28">4. Kernel-Bypass Zero-Copy UMEM Scaling (Suite 1)</text>
+<text x="668" y="458" class="t-sub" font-size="10.5">Verified via CountingAllocator: 0 syscalls, 0 packet copies, 0 heap allocs, 0 drops</text>
+<text x="668" y="494" class="t-lbl" font-size="11" fill="#1d1d1f">4c DSR L2 (1024B)</text>
+<rect x="802" y="478" width="272" height="24" rx="6" fill="#f1f5f9"/>
+<rect x="802" y="478" width="251.2" height="24" rx="6" fill="#b83b28"/>
+<text x="1084" y="494" class="t-mono" font-size="10.2" fill="#b83b28">230.9 Mpps 1.93 Tbps</text>
+<text x="668" y="538" class="t-lbl" font-size="11" fill="#1d1d1f">4c DSR IPIP</text>
+<rect x="802" y="522" width="272" height="24" rx="6" fill="#f1f5f9"/>
+<rect x="802" y="522" width="230.5" height="24" rx="6" fill="#dc2626"/>
+<text x="1084" y="538" class="t-mono" font-size="10.2" fill="#dc2626">211.9 Mpps 1.77 Tbps</text>
+<text x="668" y="582" class="t-lbl" font-size="11" fill="#1d1d1f">2c NAT (64B)</text>
+<rect x="802" y="566" width="272" height="24" rx="6" fill="#f1f5f9"/>
+<rect x="802" y="566" width="153.8" height="24" rx="6" fill="#b45309"/>
+<text x="1084" y="582" class="t-mono" font-size="10.2" fill="#b45309">141.4 Mpps 95.0 Gbps</text>
+<text x="668" y="626" class="t-lbl" font-size="11" fill="#1d1d1f">1c DSR L2 (64B)</text>
+<rect x="802" y="610" width="272" height="24" rx="6" fill="#f1f5f9"/>
+<rect x="802" y="610" width="121.1" height="24" rx="6" fill="#15803d"/>
+<text x="1084" y="626" class="t-mono" font-size="10.2" fill="#15803d">111.3 Mpps 9.0 ns/pkt</text>
+<text x="668" y="670" class="t-lbl" font-size="11" fill="#1d1d1f">1c DSR IPIP</text>
+<rect x="802" y="654" width="272" height="24" rx="6" fill="#f1f5f9"/>
+<rect x="802" y="654" width="109.4" height="24" rx="6" fill="#0071e3"/>
+<text x="1084" y="670" class="t-mono" font-size="10.2" fill="#0071e3">100.5 Mpps 9.9 ns/pkt</text>
+</svg>
